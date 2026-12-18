@@ -1,0 +1,45 @@
+# Chessizzo
+
+Diario di scacchi di **matteocannizzo**. Partite pubbliche di Chess.com da dicembre 2026 con valutazioni, varianti e posizioni da riprovare.
+
+**[Scarica la scacchiera interattiva](https://github.com/matiz311/Chessizzo/raw/refs/heads/main/index.html)** · [Indice delle partite](ARCHIVIO.md) · [PGN](partite/) · [Sincronizzazione](https://github.com/matiz311/Chessizzo/actions/workflows/archivio.yml)
+
+Apri il file HTML scaricato in un browser recente. Tutte le partite sono incluse nel file e la scacchiera funziona anche offline. Per gli aggiornamenti scarica di nuovo il file.
+
+## Studio di una partita
+
+1. Scegli un avversario nell’archivio. Sul telefono tocca **Archivio**. Cerca per nome, data, apertura o codice ECO.
+2. Usa le frecce o scegli una mossa. Il grafico porta direttamente alla posizione indicata. I numeri positivi favoriscono il Bianco. M indica matto, con segno negativo se vince il Nero.
+3. **Posizione chiave** mostra la scacchiera prima della decisione di Matteo. Apri **Varianti** per esplorare le alternative, incluse quelle annidate. La freccia avanti continua la linea scelta. **Torna in partita** recupera la giocata originale.
+4. Tocca un pezzo e poi la destinazione per provare una mossa legale. Le prove libere restano sul dispositivo fino al ritorno alla linea salvata. Solo la linea della partita ha tempi e valutazioni registrati.
+5. Il PGN esportato usa i simboli internazionali. La scacchiera mostra la notazione italiana.
+
+## Progressi
+
+Filtra per mese, ritmo e colore. I dati sono mostrati in ordine di inizio, con orario italiano e ora legale automatica. Prima mossa e classificazione finale di apertura possono divergere per trasposizione. Il rating proviene dal PGN di ciascuna partita. La partita giornaliera è separata dalle rapide.
+
+Il conteggio dei cali confronta la valutazione prima e dopo ciascuna mossa di Matteo, dal suo punto di vista. Conta i peggioramenti di almeno 150 centesimi di pedone dopo aver limitato le stime a ±1000 e assegnato ±1000 al matto. Il rapporto è normalizzato su 100 mosse di Matteo. È una misura descrittiva interna, sensibile alla profondità e alle posizioni già vinte o perse. Non misura la precisione ufficiale di Chess.com. Meglio confrontare campioni ampi dello stesso ritmo.
+
+## Dati e analisi
+
+- [Archivio PGN di Chess.com](https://api.chess.com/pub/player/matteocannizzo/games/archives) e [documentazione PubAPI](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it). Solo partite standard pubbliche concluse con posizione iniziale ordinaria. Nessun video né notifica del telefono. Data e ora di inizio dai tag UTC. Tempi individuali da clk quando disponibili nelle partite live.
+- [Stockfish 19 WASM](https://github.com/nmrugg/stockfish.js) a 35.000 nodi per posizione, una linea per posizione, fino a cinque semimosse alternative quando la prima scelta differisce dalla giocata. Le note didattiche e le varianti già annotate vengono mantenute. Stime a profondità diversa possono variare.
+- L’importatore identifica ogni partita dal link di Chess.com e lascia invariati i PGN esistenti. Per le nuove partite produce valutazioni e varianti automatiche. La scacchiera seleziona un momento da rivedere privilegiando un matto in una mancato e i cali di valutazione. Le note discorsive sulle 13 partite iniziali sono state aggiunte separatamente.
+- Controllo pianificato alle 04:21 e 16:21 UTC. I tempi dipendono dalla pubblicazione su Chess.com e dalla coda di GitHub Actions. [GitHub può sospendere le pianificazioni dopo 60 giorni di inattività](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+## Riproduzione locale
+
+Python 3.12 e Node.js 22. Dalla radice del progetto eseguire
+
+```sh
+python -m pip install -r requirements.txt
+npm install --ignore-scripts --no-save --no-audit --no-fund stockfish@19.0.2
+python tools/sync.py
+python tools/build.py
+```
+
+Per ricostruire la pagina dai soli PGN basta eseguire il comando di build con la dipendenza Python installata. La build valida tutte le mosse delle varianti e della linea principale. Per verificare tutti i mesi da dicembre 2026 usare `python tools/sync.py --all`. In caso di correzioni modificare i file in partite e rigenerare la pagina. La sincronizzazione non sovrascrive le annotazioni.
+
+## Componenti
+
+Pezzi SVG di [Cburnett](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces) tramite [python-chess](https://python-chess.readthedocs.io/en/latest/svg.html), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), con identificatori adattati. Regole locali con [chess.js 1.4.0](https://github.com/jhlywa/chess.js) in bundle IIFE, [licenza BSD](web/chess.LICENSE). Stockfish viene eseguito in fase di importazione.

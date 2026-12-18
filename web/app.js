@@ -1,0 +1,246 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const san=m=>m.replace(/^[KQRBN]|(?<==)[QRBN]/g,c=>({K:'R',Q:'D',R:'T',B:'A',N:'C'})[c]);
+const colour=g=>g.white?'Bianco':'Nero', outcome=g=>['Persa','Patta','Vinta'][g.score+1];
+const tag=g=>'<span class="tag '+['loss','','win'][g.score+1]+'">'+outcome(g)+'</span>';
+const enemy=g=>g.names[+g.white], rating=g=>g.ratings[+!g.white];
+const tc=t=>t.startsWith('1/')?Number(t.slice(2))/86400+' g/mossa':/^\d+(\+\d+)?$/.test(t)?(+t.split('+')[0]/60).toLocaleString('it')+(t.includes('+')?'+'+t.split('+')[1]:' min'):t;
+const number=n=>Math.ceil(n[2]/2)+(n[2]%2?'. ':'… ')+san(n[0]);
+const val=x=>typeof x==='number'?Math.max(-1000,Math.min(1000,x)):String(x).includes('-')?-1000:1000;
+const fmt=x=>typeof x==='number'?(x>0?'+':'')+(x/100).toFixed(2).replace('.',','):x==null?'—':x==='#'||x==='-#'?'Matto':x.replace('#-','−M').replace('#','M');
+const dot=w=>'<i class="dot '+(w?'':'black')+'"></i> ';
+const pad=n=>String(n).padStart(2,'0');
+let all,g,nodes,id,tab=0,flip=false,engine,selection='',custom=[],timer,focus,base,original,graph;
+function gameList(){
+ const q=$('search').value.toLowerCase(),side=$('side').value,res=$('outcome').value;
+ let date='',html='',count=0;
+ for(const x of all){
+  if((side&&side!==colour(x))||(res&&res!==outcome(x))||![enemy(x),x.eco,x.opening,x.local,x.theme,san(x.nodes[1][0])].join(' ').toLowerCase().includes(q))continue;
+  if(date!==x.local.slice(0,10)){date=x.local.slice(0,10);html+='<div class="day">'+date+'</div>'}
+  count++;
+  html+='<button class="game '+(x===g?'chosen':'')+'" data-game="'+x.id+'"><span class="row"><b>'+dot(x.white)+esc(enemy(x))+'</b>'+tag(x)+'</span><span class="cut">'+esc(x.opening)+'</span><small>'+x.local.slice(11,16)+' · '+esc(tc(x.tc))+' · '+Math.floor(x.main.length/2)+' mosse</small></button>';
+ }
+ $('count').textContent=count;
+ $('games').innerHTML=html||'<p class="empty">Nessuna partita corrisponde ai filtri.</p>';
+}
+function compute(x){
+ let hits=0,mine=0,priority=0;
+ for(let p=x.white?1:2;p<x.main.length;p+=2){
+  const a=x.nodes[x.main[p-1]],b=x.nodes[x.main[p]];
+  const loss=(val(a[4])-val(b[4]))*(x.white?1:-1);
+  mine++;
+  if(loss>=150)hits++;
+  const weight=a[6].length>1?loss+((a[4]===(x.white?'#1':'#-1')&&!b[0].endsWith('#'))?2000:0):-1;
+  if(weight>priority){priority=weight;x.key=p}
+ }
+ x.hits=hits;x.mine=mine;x.key=x.focus||x.key||x.main.findIndex(i=>x.nodes[i][6].length>1)+1||1;
+ x.variations=x.nodes.reduce((v,n)=>v+Math.max(0,n[6].length-1),0)
+}
+function pick(x,idx=0){
+ stop();g=x;nodes=x.nodes;flip=!x.white;tab=0;focus=g.key;
+ $('archive').classList.remove('visible');view(false);gameList();
+ $('open').innerHTML='<span>☰ &nbsp; Archivio · '+all.length+'</span><b>'+esc(enemy(g))+' &nbsp;⌄</b>';
+ $('date').textContent=g.local+' · Roma';$('result').innerHTML=tag(g);
+ $('opening').textContent=g.opening;
+ $('meta').textContent=[g.eco,'1. '+san(nodes[1][0]),tc(g.tc),Math.floor(g.main.length/2)+' mosse'].join('  ·  ');
+ $('source').href=g.url;$('branchTab').textContent='Varianti '+g.variations;
+ const points=g.main.map((k,p)=>[p/(g.main.length-1)*1000,50-45*Math.tanh(val(nodes[k][4])/350)].join(',')).join(' ');
+ graph='<svg viewBox="0 0 1000 100" preserveAspectRatio="none"><polygon points="0,50 '+points+' 1000,50" fill="#92bbab"/><path d="M0 50H1000" stroke="#90a99f" stroke-width="2"/><polyline points="'+points+'" fill="none" stroke="#287660" stroke-width="3"/>';
+ go(nodes[idx]?idx:0);window.scrollTo(0,0)
+}
+function historyOf(target){
+ const a=[];while(target){a.push(target);target=nodes[target][1]}return a.reverse()
+}
+function go(k,keep=false){
+ if(!keep)stop();
+ if(k==null)return;
+ id=k;custom=[];selection='';engine=new Chess();
+ base=0;original=0;
+ for(const i of historyOf(id)){
+  engine.move(nodes[i][0]);
+  if(g.main[nodes[i][2]]===i){base=i;original=i}
+  else if(original===base)original=g.main[nodes[base][2]+1]??base;
+ }
+ if(location.hash!=='#'+g.id+'/'+id)location.hash=g.id+'/'+id;
+ render();
+}
+function owner(i){
+ const n=nodes[i];return n[2]%2===1?0:1
+}
+function draw(lastMove){
+ const grid=engine.board().flat();if(flip)grid.reverse();
+ const legal=selection?engine.moves({square:selection,verbose:true}):[];
+ let html='';
+ grid.forEach((p,i)=>{
+  const file='abcdefgh'[flip?7-i%8:i%8],rank=flip?1+(i>>3):8-(i>>3),sq=file+rank;
+  let cls='sq'+((i%8+(i>>3))%2?' dark':'');
+  if(lastMove&&(sq===lastMove.from||sq===lastMove.to))cls+=' moved';
+  if(selection===sq)cls+=' pick';
+  if(legal.some(m=>m.to===sq))cls+=' legal'+(p?' capture':'');
+  if(p&&p.type==='k'&&engine.turn()===p.color&&engine.isCheck())cls+=' check';
+  html+='<button class="'+cls+'" data-square="'+sq+'" aria-label="'+sq+(p?' '+({k:'Re',q:'Donna',b:'Alfiere',n:'Cavallo',r:'Torre',p:'Pedone'})[p.type]+' '+(p.color==='w'?'bianco':'nero'):'')+'">'+
+   (p?'<svg viewBox="0 0 45 45"><use href="#piece'+(p.color==='w'?p.type.toUpperCase():p.type)+'"/></svg>':'')+
+   (i%8===0?'<i>'+rank+'</i>':'')+(i>=56?'<span>'+file+'</span>':'')+'</button>';
+ });$('board').innerHTML=html;
+}
+function clock(w){
+ if(custom.length||id!==base||g.tc.startsWith('1/'))return '—';
+ let p=nodes[id][2];if(p%2!==+w)p--;
+ const s=p>0?nodes[g.main[p]][5]:Number(g.tc.split('+')[0]);
+ if(s==null||!isFinite(s))return '—';
+ return Math.floor(s/60)+':'+pad(Math.floor(s%60))
+}
+function showPlayer(el,w){
+ $(el).classList.toggle('live',(engine.turn()==='w')===w&&!engine.isGameOver());
+ $(el).innerHTML=dot(w)+esc(g.names[+!w])+' <small>'+esc(g.ratings[+!w])+'</small><time>'+clock(w)+'</time>'
+}
+function preview(k){
+ const a=[];while(k&&a.length<5){a.push(san(nodes[k][0]));k=nodes[k][6][0]}return a.join(' ')
+}
+function choice(k,title){return '<button data-go="'+k+'">'+title+' '+esc(number(nodes[k]))+'</button>'}
+function render(){
+ const n=nodes[id],trial=custom.length>0,alt=id!==base;
+ const hist=engine.history({verbose:true}),last=hist.at(-1);
+ draw(last);showPlayer('top',flip);showPlayer('bottom',!flip);
+ $('first').disabled=$('prev').disabled=!id&&!trial;
+ $('auto').disabled=$('last').disabled=$('next').disabled=trial||!n[6].length;
+ $('back').hidden=!(alt||trial);
+ $('position').textContent=(trial?'Prova libera':alt?'Variante':id===g.main.at(-1)?'Fine partita':'Partita')+' · '+(engine.isCheckmate()?'Scacco matto':engine.isStalemate()?'Stallo':engine.isDraw()?'Patta':(engine.turn()==='w'?'Muove il Bianco':'Muove il Nero'));
+ $('value').textContent=trial||alt?'Fuori linea':fmt(n[4]);
+ const x=nodes[base][2]*1000/(g.main.length-1);
+ $('evaluation').innerHTML=graph+'<path d="M'+x+' 0v100" stroke="#c77626" stroke-width="6"/></svg>';
+ $('label').textContent=trial?'Prova · '+san(last.san):alt?'Variante · '+number(n):id?number(n):'Analisi della partita';
+ $('focus').textContent=id===g.main[focus-1]&&!trial?'Mostra la giocata →':'Posizione chiave →';
+ const text=trial?'Prova altre mosse o torna alla linea salvata. La prova non cambia la partita.':n[3]||
+  (alt?(n[6].length?'Segui la variante con la freccia avanti.':'Fine variante. Torna in partita o continua sulla scacchiera.'):
+   (!n[6].length?outcome(g)+' · '+termination(g):id===g.main[focus-1]?g.theme||'Confronta le continuazioni disponibili.':id?('Valutazione del Bianco da '+fmt(nodes[n[1]][4])+' a '+fmt(n[4])+'.'):'Tocca la posizione chiave per confrontare la partita con le varianti.'));
+ $('comment').textContent=text;
+ let options='';
+ if(!trial){
+  if(n[6].length>1)options=n[6].map((k,j)=>choice(k,j?'↗︎':(alt?'Linea':'Giocata'))).join('');
+  if(id&&nodes[n[1]][6].length>1)options+=nodes[n[1]][6].filter(k=>k!==id).map(k=>choice(k,'Al posto di '+san(n[0])+' →')).join('');
+  if(!id)options='<button data-go="'+g.main[focus-1]+'">'+esc(g.theme||'Da rivedere')+' · '+Math.ceil(focus/2)+'</button>';
+  if(alt&&n[6].length===1)options+=choice(n[6][0],'Prosegui →');
+ }
+ $('branches').innerHTML=options;
+ lines();
+}
+function termination(x){
+ if(/checkmate/.test(x.end))return 'scacco matto';
+ if(/stalemate/.test(x.end))return 'stallo';
+ if(/resignation/.test(x.end))return 'abbandono';
+ if(/time/.test(x.end))return 'tempo scaduto';
+ return x.end
+}
+function lines(){
+ let html='';
+ ['lineTab','branchTab','noteTab'].forEach((v,i)=>$(v).classList.toggle('selected',tab===i));
+ if(tab===0){
+  for(let p=1;p<g.main.length;p+=2){
+   html+='<div class="pair"><small>'+Math.ceil(p/2)+'</small>';
+   for(const i of g.main.slice(p,p+2)){
+    const n=nodes[i],v=nodes[n[1]][6].length-1;
+    html+='<button data-go="'+i+'" class="'+(original===i?'active':'')+'">'+esc(san(n[0]))+(v?'<span>↗︎ '+v+'</span>':n[3]?'<span>●</span>':'')+'</button>';
+   }html+='</div>';
+  }
+ }else{
+  const ids=nodes.map((_,i)=>i).filter(i=>tab===1?nodes[i][6].length>1:nodes[i][3]&&!nodes[i][3].startsWith('Linea di Stockfish'));
+  for(const k of ids){
+   const n=nodes[k],first=n[6][0];
+   if(tab===1){
+    for(const v of n[6].slice(1))html+='<button class="entry '+(id===v?'active':'')+'" data-go="'+v+'">'+esc(number(nodes[first]))+' → '+esc(preview(v))+'<p>'+(g.main[n[2]]===k?'Dalla partita':'Dentro una variante')+' · '+(nodes[v][3].startsWith('Linea di Stockfish')?'Stockfish 19':'Analisi commentata')+'</p></button>';
+   }else html+='<button class="entry '+(id===k?'active':'')+'" data-go="'+k+'">'+(k?esc(number(n)):'Sintesi')+'<p>'+esc(n[3])+'</p></button>';
+  }
+ }
+ $('lines').innerHTML=html||'<p class="empty">Nessuna nota aggiuntiva. Puoi consultare le valutazioni e le varianti disponibili.</p>';
+ const a=$('lines').querySelector('.active');if(a)$('lines').scrollTop+=a.getBoundingClientRect().top-$('lines').getBoundingClientRect().top-$('lines').clientHeight/2+20;
+}
+function stop(){clearInterval(timer);timer=null;$('auto').textContent='▶︎';$('auto').setAttribute('aria-label','Riproduci')}
+function previous(){stop();if(custom.length){engine.undo();custom.pop();selection='';render()}else go(nodes[id][1])}
+function next(keep=false){if(!custom.length)go(nodes[id][6][0],keep);if(!nodes[id][6].length)stop()}
+function move(m){
+ const found=nodes[id][6].find(k=>nodes[k][0]===m.san);
+ if(!custom.length&&found!=null)return go(found);
+ custom.push(engine.move(m.san));selection='';render()
+}
+$('board').onclick=e=>{
+ const sq=e.target.closest('[data-square]')?.dataset.square;if(!sq||engine.isGameOver())return;
+ stop();
+ const list=selection?engine.moves({square:selection,verbose:true}).filter(m=>m.to===sq):[];
+ if(list.length>1){
+  $('promotion').showModal();$('promotion').onclick=ev=>{if(ev.target.value){$('promotion').close();move(list.find(m=>m.promotion===ev.target.value))}}
+ }else if(list.length)move(list[0]);
+ else{selection=sq!==selection&&engine.get(sq)?.color===engine.turn()?sq:'';draw(engine.history({verbose:true}).at(-1))}
+};
+$('auto').onclick=()=>{if(timer)return stop();$('auto').textContent='Ⅱ';$('auto').setAttribute('aria-label','Pausa');timer=setInterval(()=>next(true),1050)};
+$('prev').onclick=previous;$('next').onclick=()=>next();$('first').onclick=()=>go(0);
+$('last').onclick=()=>{let k=id;while(nodes[k][6].length)k=nodes[k][6][0];go(k)};
+$('flip').onclick=()=>{flip=!flip;render()};$('back').onclick=()=>go(custom.length?id:original);
+$('focus').onclick=()=>{tab=0;go(g.main[id===g.main[focus-1]?focus:focus-1])};
+$('evaluation').onclick=e=>{const r=$('evaluation').getBoundingClientRect();go(g.main[Math.round((g.main.length-1)*(e.clientX-r.left)/r.width)])};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([g.pgn],{type:'application/x-chess-pgn'}));a.download=g.id+'.pgn';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+for(const k of ['search','side','outcome'])$(k).oninput=gameList;
+$('open').onclick=()=>$('archive').classList.add('visible');
+$('close').onclick=()=>$('archive').classList.remove('visible');
+['lineTab','branchTab','noteTab'].forEach((v,i)=>$(v).onclick=()=>{tab=i;lines()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go],[data-game]');if(!b)return;
+ if(b.dataset.game)pick(all.find(x=>x.id===b.dataset.game),Number(b.dataset.pos||0));
+ else go(Number(b.dataset.go));
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')$('archive').classList.remove('visible');
+ if($('studio').hidden||$('promotion').open||/INPUT|SELECT/.test(e.target.tagName)||e.altKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')previous();
+});
+function view(stats){
+ stop();$('studio').hidden=stats;$('progress').hidden=!stats;
+ $('stats').classList.toggle('selected',stats);$('review').classList.toggle('selected',!stats);
+ if(stats)report()
+}
+$('stats').onclick=()=>view(true);$('review').onclick=()=>view(false);
+function metrics(xs){
+ const wins=xs.filter(x=>x.score===1).length,loss=xs.filter(x=>x.score===-1).length,draw=xs.length-wins-loss;
+ const hits=xs.reduce((s,x)=>s+x.hits,0),mine=xs.reduce((s,x)=>s+x.mine,0);
+ return [wins,draw,loss,Math.round((wins+draw/2)/xs.length*100)+'%',mine?(100*hits/mine).toFixed(1).replace('.',','):'—']
+}
+function report(){
+ const xs=all.filter(x=>x.tc===$('rhythm').value&&(!$('period').value||x.local.slice(3,10)===$('period').value)&&(!$('colour').value||colour(x)===$('colour').value));
+ if(!xs.length){$('reports').innerHTML='<div class="card">Nessuna partita per questa combinazione di filtri.</div>';return}
+ const [w,d,l,points,rate]=metrics(xs),stats=[['Partite',xs.length],['Vinte · patte · perse',w+' · '+d+' · '+l],['Punti ottenuti',points],['Cali ogni 100 mosse',rate]];
+ let html='<div class="metrics">'+stats.map(([a,b])=>'<div class="card"><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>';
+ const recent=xs.slice(0,20).reverse(),values=recent.map(x=>+rating(x)).filter(Number.isFinite),min=Math.min(...values),max=Math.max(...values);
+ html+='<div class="card"><h2>Rating Chess.com · '+esc(tc(xs[0].tc))+'</h2><small>Valore riportato nei PGN, in ordine di inizio. Seleziona una barra per aprire la partita.</small><div class="trend">';
+ for(const x of recent){
+  const v=+rating(x),height=Number.isFinite(v)?24+99*(v-min)/Math.max(1,max-min):0;
+  html+='<button data-game="'+x.id+'" title="'+esc(x.local+' · '+enemy(x)+' · '+outcome(x))+'">'+esc(rating(x))+'<i class="'+['red','grey','green'][x.score+1]+'" style="height:'+height+'px"></i>'+x.local.slice(0,5)+'<br>'+x.local.slice(11,16)+'</button>';
+ }
+ html+='</div><small>Ultime '+recent.length+' partite · verde per le vittorie, grigio per le patte, rosso per le sconfitte. Scala adattata ai valori disponibili.</small></div>';
+ const groups=new Map();
+ for(const x of xs){const k=x.eco+' · '+x.opening+' · '+colour(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+ html+='<div class="card"><h2>Confronto per apertura e colore</h2><table><tr><th>Apertura</th><th>Partite</th><th>V / P / S</th><th>Punti</th><th>Cali / 100</th></tr>';
+ for(const [k,v] of groups){const [w,d,l,p,r]=metrics(v);html+='<tr><td>'+esc(k)+'</td><td>'+v.length+'</td><td>'+w+' / '+d+' / '+l+'</td><td>'+p+'</td><td>'+r+'</td></tr>'}
+ html+='</table></div><div class="card"><h2>Partita per partita</h2><small>Seleziona il momento da rivedere per tornare alla posizione prima della tua mossa.</small><table><tr><th>Inizio</th><th>Avversario</th><th>Esito</th><th>Cali / mosse tue</th><th>Da rivedere</th></tr>';
+ for(const x of xs){html+='<tr><td>'+x.local+'</td><td>'+dot(x.white)+esc(enemy(x))+'</td><td>'+tag(x)+'</td><td>'+x.hits+' / '+x.mine+'</td><td><button data-game="'+x.id+'" data-pos="'+x.main[x.key-1]+'">'+esc(number(x.nodes[x.main[x.key]]))+' · '+esc(x.theme||'Confronta le mosse')+' ↗︎</button></td></tr>'}
+ html+='</table></div><div class="card"><h2>Come leggere i dati</h2><p>Una vittoria vale un punto, una patta mezzo. Un calo indica che la valutazione di Stockfish per Matteo scende di almeno 1,5 pedoni dopo la sua mossa. Il calcolo limita i valori a ±10 e tratta il matto come ±10. Una vittoria più lenta può quindi passare inosservata. Un valore più basso indica meno cali.</p><p>Il rating è quello del singolo PGN. Confronta partite allo stesso ritmo e considera il livello degli avversari. Pochi incontri non bastano a stabilire una tendenza.</p></div>';
+ $('reports').innerHTML=html
+}
+function fromHash(){
+ const [slug,i]=location.hash.slice(1).split('/');
+ const x=all.find(g=>g.id===slug)||all[0];
+ if(x!==g||Number(i)!==id)pick(x,Number(i)||0)
+}
+async function start(){
+ const bytes=Uint8Array.from(atob($('data').textContent.trim()),c=>c.charCodeAt(0));
+ const unpack=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ all=await new Response(unpack).json();all.forEach(compute);
+ const rhythms=[...new Set(all.map(x=>x.tc))];
+ for(const t of rhythms)$('rhythm').add(new Option(tc(t),t));
+ if(rhythms.includes('600'))$('rhythm').value='600';
+ $('period').add(new Option('Tutto il periodo',''));
+ for(const m of new Set(all.map(x=>x.local.slice(3,10))))$('period').add(new Option(m,m));
+ for(const k of ['period','rhythm','colour'])$(k).onchange=report;
+ $('error').hidden=true;fromHash();window.onhashchange=fromHash;
+}
+start().catch(e=>{$('error').hidden=false;$('error').textContent='Apri il file scaricato con una versione recente di Chrome, Firefox o Safari. '+e.message;console.error(e)});

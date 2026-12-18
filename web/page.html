@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chessizzo · Diario di scacchi</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>@@PIECES@@</defs></svg>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 45 45"><use href="#pieceN"/></svg>Chessizzo</div>
+<nav><button id="review" class="selected">Partite</button><button id="stats">Progressi</button></nav>
+<a class="account" href="https://github.com/matiz311/Chessizzo" target="_blank" rel="noopener">matteocannizzo ↗︎</a>
+</div></header>
+<main class="wrap">
+<div id="error" role="alert">Caricamento delle partite…</div>
+<section id="studio" hidden>
+<aside id="archive" class="card">
+<div class="pad"><div class="row"><h2>Archivio <small id="count"></small></h2><button class="mobile" id="close">Chiudi ×</button></div>
+<input id="search" type="search" placeholder="Avversario, apertura, data…" aria-label="Cerca partita">
+<div class="row filters"><select id="side" aria-label="Colore"><option value="">Colori</option><option>Bianco</option><option>Nero</option></select><select id="outcome" aria-label="Risultato"><option value="">Esiti</option><option>Vinta</option><option>Patta</option><option>Persa</option></select></div></div>
+<div id="games"></div></aside>
+<div id="play">
+<button id="open" class="mobile row"></button>
+<div class="player" id="top"></div>
+<div id="board" aria-label="Scacchiera interattiva"></div>
+<div class="player" id="bottom"></div>
+<div id="controls" class="card">
+<button id="first" title="Inizio" aria-label="Inizio">|‹</button><button id="prev" title="Indietro" aria-label="Indietro">‹</button>
+<button id="auto" aria-label="Riproduci" title="Riproduci">▶︎</button>
+<button id="next" title="Avanti" aria-label="Avanti">›</button><button id="last" title="Fine linea" aria-label="Fine linea">›|</button>
+<button id="flip" title="Gira scacchiera" aria-label="Gira scacchiera">↻</button>
+</div>
+<div class="row under"><span id="position"></span><button id="back" hidden>↩ Torna in partita</button></div>
+</div>
+<section id="details" class="card">
+<div class="pad">
+<div class="row"><span id="date"></span><strong id="result"></strong></div>
+<h1 id="opening"></h1><div id="meta"></div>
+<div class="row caption"><span>Valutazione · Bianco</span><strong id="value"></strong></div>
+<div id="evaluation" title="Scegli una posizione sul grafico"></div>
+</div>
+<div id="study"><div class="row"><b id="label"></b><button id="focus">Posizione chiave →</button></div><p id="comment"></p>
+<div id="branches"></div></div>
+<div class="tabs"><button class="selected" id="lineTab">Mosse</button><button id="branchTab">Varianti</button><button id="noteTab">Note</button></div>
+<div id="lines"></div>
+<div class="row foot"><button id="save">↓ PGN commentato</button><a id="source" target="_blank" rel="noopener">Chess.com ↗︎</a></div>
+</section>
+</section>
+<section id="progress" hidden>
+<div class="row heading"><h1>Progressi</h1><div class="filters row"><select id="period" aria-label="Periodo"></select><select id="rhythm" aria-label="Ritmo"></select><select id="colour" aria-label="Colore"><option value="">Entrambi i colori</option><option>Bianco</option><option>Nero</option></select></div></div>
+<div id="reports"></div></section>
+<footer>Chessizzo &nbsp; / &nbsp; Orari di Roma · Stockfish 19 · Pezzi di Cburnett (CC BY-SA 3.0) · chess.js</footer>
+</main>
+<dialog id="promotion"><h2>Promuovi a</h2><div class="row"><button value="q">Donna</button><button value="r">Torre</button><button value="b">Alfiere</button><button value="n">Cavallo</button></div></dialog>
+<script>@@ENGINE@@</script>
+<script id="data" type="text/plain">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>
