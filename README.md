@@ -2,9 +2,9 @@
 
 Diario di scacchi di **matteocannizzo**. Partite pubbliche di Chess.com da dicembre 2026 con valutazioni, varianti e posizioni da riprovare.
 
-**[Scarica la scacchiera interattiva](https://github.com/matiz311/Chessizzo/raw/refs/heads/main/index.html)** · [Indice delle partite](ARCHIVIO.md) · [PGN](partite/) · [Sincronizzazione](https://github.com/matiz311/Chessizzo/actions/workflows/archivio.yml)
+**[Apri la scacchiera](https://matiz311.github.io/Chessizzo/)** · [Scarica la versione offline](https://github.com/matiz311/Chessizzo/raw/refs/heads/main/index.html) · [Indice delle partite](ARCHIVIO.md) · [PGN](partite/) · [Sincronizzazione](https://github.com/matiz311/Chessizzo/actions/workflows/archivio.yml)
 
-Apri il file HTML scaricato in un browser recente. Tutte le partite sono incluse nel file e la scacchiera funziona anche offline. Per gli aggiornamenti scarica di nuovo il file.
+La [pubblicazione su GitHub Pages](https://github.com/matiz311/Chessizzo/actions/workflows/pages.yml) verifica le varianti e pubblica il solo file `index.html` dopo ogni sincronizzazione riuscita, quando la pagina viene aggiornata direttamente su main o su avvio manuale. Per giocare offline apri il file scaricato in un browser recente. Per aggiornare la copia offline scaricala di nuovo.
 
 ## Studio di una partita
 

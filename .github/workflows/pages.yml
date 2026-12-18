@@ -1,0 +1,60 @@
+name: Pubblica Chessizzo su Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - .github/workflows/pages.yml
+  # The archive bot's push does not trigger a push workflow.
+  workflow_run:
+    workflows: ["Aggiorna Chessizzo"]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+concurrency:
+  group: chessizzo-pages
+  cancel-in-progress: false
+
+jobs:
+  prepara:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      # The sync job can have committed a newer index than its original SHA.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verifica tutte le mosse e prepara la pagina
+        run: |
+          node tools/check.cjs
+          mkdir -p _site
+          cp index.html _site/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  pubblica:
+    needs: prepara
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Pubblica la scacchiera
+        id: deploy
+        uses: actions/deploy-pages@v5
