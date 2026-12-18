@@ -6,6 +6,12 @@ Diario di scacchi di **matteocannizzo**. Partite pubbliche di Chess.com da dicem
 
 La [pubblicazione su GitHub Pages](https://github.com/matiz311/Chessizzo/actions/workflows/pages.yml) verifica le varianti e pubblica il solo file `index.html` dopo ogni sincronizzazione riuscita, quando la pagina viene aggiornata direttamente su main o su avvio manuale. Per giocare offline apri il file scaricato in un browser recente. Per aggiornare la copia offline scaricala di nuovo.
 
+## [Van Geet · 1.Cc3](https://matiz311.github.io/Chessizzo/#van-geet/1)
+
+Dodici posizioni guidate per allenare il controllo del centro, la ripresa dei pedoni e lo sviluppo. Ogni domanda cerca una mossa con uno scopo preciso. Le continuazioni mostrate sono esempi, non risposte obbligate. Il capitolo raccoglie automaticamente le partite di Matteo col Bianco che iniziano con 1.Cc3, anche quando il PGN indica una trasposizione. Il collegamento alla lezione compare quando la sequenza delle mosse coincide con quella dell’esercizio.
+
+Lezioni e riscontri sono in `web/van-geet.json`. Le linee vengono validate con python-chess e chess.js. Riferimenti per l’apertura e le risposte pratiche del Nero su [Lichess](https://lichess.org/opening/Van_Geet_Opening/Nc3) e [Chess.com](https://www.chess.com/openings/Van-Geet-Opening-1...d5).
+
 ## Studio di una partita
 
 1. Scegli un avversario nell’archivio. Sul telefono tocca **Archivio**. Cerca per nome, data, apertura o codice ECO.

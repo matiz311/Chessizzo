@@ -9,7 +9,7 @@
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>@@PIECES@@</defs></svg>
 <header><div class="wrap bar">
 <div class="brand"><svg viewBox="0 0 45 45"><use href="#pieceN"/></svg>Chessizzo</div>
-<nav><button id="review" class="selected">Partite</button><button id="stats">Progressi</button></nav>
+<nav><button id="review" class="selected">Partite</button><button id="vgTab">Van Geet</button><button id="stats">Progressi</button></nav>
 <a class="account" href="https://github.com/matiz311/Chessizzo" target="_blank" rel="noopener">matteocannizzo ↗︎</a>
 </div></header>
 <main class="wrap">
@@ -47,6 +47,24 @@
 <div class="row foot"><button id="save">↓ PGN commentato</button><a id="source" target="_blank" rel="noopener">Chess.com ↗︎</a></div>
 </section>
 </section>
+<section id="vg" hidden>
+<div class="row heading"><h1>Van Geet <small>1.Cc3 · Bianco</small></h1><select id="vgSelect" aria-label="Lezione"></select></div>
+<div class="vg-grid">
+<div><div id="vgBoard" aria-label="Scacchiera di allenamento"></div>
+<div class="row vg-ctrl"><button id="vgPrev">‹ Indietro</button><span id="vgPoint"></span><button id="vgNext">Avanti ›</button></div></div>
+<div>
+<section class="card pad vg-lesson">
+<small id="vgFrom"></small><h2 id="vgTitle"></h2>
+<p id="vgQuestion"></p><div id="vgFeedback" aria-live="polite"></div>
+<div class="row vg-actions"><button class="chip" id="vgHint">Soluzione</button><button class="chip" id="vgReset">Riprova</button><button id="vgMore">Lezione successiva →</button></div>
+<div id="vgMoves"></div>
+<small>Cerca la mossa richiesta dalla domanda. Anche altre mosse possono essere valide. Le risposte del Nero sono esempi.</small>
+</section>
+<section class="card pad"><h2>Le tue partite con 1.Cc3</h2><p id="vgScore"></p>
+<small>Incluse le trasposizioni. Apri una partita per confrontare le tue prime mosse con le varianti annotate.</small><div id="vgGames"></div>
+</section>
+</div></div>
+</section>
 <section id="progress" hidden>
 <div class="row heading"><h1>Progressi</h1><div class="filters row"><select id="period" aria-label="Periodo"></select><select id="rhythm" aria-label="Ritmo"></select><select id="colour" aria-label="Colore"><option value="">Entrambi i colori</option><option>Bianco</option><option>Nero</option></select></div></div>
 <div id="reports"></div></section>
@@ -55,5 +73,6 @@
 <dialog id="promotion"><h2>Promuovi a</h2><div class="row"><button value="q">Donna</button><button value="r">Torre</button><button value="b">Alfiere</button><button value="n">Cavallo</button></div></dialog>
 <script>@@ENGINE@@</script>
 <script id="data" type="text/plain">@@DATA@@</script>
+<script type="application/json" id="vgData">@@LESSONS@@</script>
 <script>@@SCRIPT@@</script>
 </body></html>

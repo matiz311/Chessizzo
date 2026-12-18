@@ -4,6 +4,7 @@ Orari di inizio in Italia. Il risultato è sempre dal punto di vista di Matteo. 
 
 | Inizio | Avversario | Colore | Esito | Ritmo | Apertura | Mosse | Analisi |
 |---|---|---|---|---|---|---:|---|
+| 18/12/2026 22:00:23 | [Hollow_SL](https://www.chess.com/game/live/0abc5688-fb26-11f1-bdaf-8dede301000f) | Nero | Persa | 10 min | C48 · Quattro cavalli · spagnola classica | 21 | [PGN](partite/20261218-210023-0abc5688-fb2.pgn) |
 | 18/12/2026 21:27:00 | [RAVEA3](https://www.chess.com/game/live/60db66d5-fb21-11f1-9f33-71682101000f) | Bianco | Vinta | 10 min | A00 · Van Geet · attacco Napoleone | 23 | [PGN](partite/20261218-202700-60db66d5-fb2.pgn) |
 | 18/12/2026 21:18:06 | [innests](https://www.chess.com/game/live/22f3e39c-fb20-11f1-898e-5a07d901000f) | Bianco | Vinta | 10 min | B07 · Pirc · sistema Geller | 16 | [PGN](partite/20261218-201806-22f3e39c-fb2.pgn) |
 | 18/12/2026 20:57:41 | [Franekgdz](https://www.chess.com/game/live/48c8d348-fb1d-11f1-bd0a-8e8e3501000f) | Nero | Persa | 10 min | B00 · Nimzowitsch rifiutata | 15 | [PGN](partite/20261218-195741-48c8d348-fb1.pgn) |

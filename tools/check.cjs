@@ -40,3 +40,13 @@ for (const g of archive) {
   }
 }
 console.log(archive.length, 'partite e', moves, 'semimosse verificate, incluse le varianti.');
+const lessons = JSON.parse(page.match(/<script type="application\/json" id="vgData">([^<]+)<\/script>/)[1]);
+for (const lesson of lessons) {
+  const b = new window.Chess();
+  const play = m => assert.equal(b.move(m).san, m);
+  lesson.start.split(' ').forEach(play);
+  assert.equal(b.turn(), 'w');
+  for (const m of Object.keys(lesson.other || {})) assert(b.moves().includes(m), m);
+  lesson.line.split(' ').forEach(play);
+}
+console.log(lessons.length, 'lezioni Van Geet verificate.');

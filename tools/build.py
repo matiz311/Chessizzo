@@ -16,6 +16,7 @@ def opening(h):
     return {"Van Geet Opening Reversed Nimzowitsch Napoleon Attack":"Van Geet · attacco Napoleone",
             "Pirc Defense Modern Defense Geller System":"Pirc · sistema Geller",
             "Nimzowitsch Defense Declined":"Nimzowitsch rifiutata",
+            "Four Knights Game Spanish Variation Classical Variation":"Quattro cavalli · spagnola classica",
             "Alekhines Defense":"Difesa Alekhine","Pirc Defense":"Difesa Pirc",
             "Queens Pawn Opening Mikenas Defense":"Pedone di donna · difesa Mikenas",
             "Van Geet Opening":"Apertura Van Geet","Van t Kruijs Opening":"Apertura Van ’t Kruijs",
@@ -90,8 +91,16 @@ def build():
     data=json.dumps(games,separators=(',',':'),ensure_ascii=False).encode()
     payload=base64.b64encode(gzip.compress(data,mtime=0)).decode()
     pieces=''.join(re.sub(r'id="[^"]+"',f'id="piece{k}"',v,count=1) for k,v in chess.svg.PIECES.items())
+    lessons=json.loads((WEB/'van-geet.json').read_text())
+    for lesson in lessons:
+        b=chess.Board()
+        assert lesson['start'].startswith('Nc3 ') and len(lesson['start'].split())%2==0
+        for m in (lesson['start']+' '+lesson['line']).split():
+            move=b.parse_san(m)
+            assert m==b.san(move),m
+            b.push(move)
     template=(WEB/'page.html').read_text()
-    for k,v in {'PIECES':pieces,'DATA':payload,'STYLE':(WEB/'style.css').read_text(),
+    for k,v in {'LESSONS':json.dumps(lessons,ensure_ascii=False).replace('<',r'\u003c'),'PIECES':pieces,'DATA':payload,'STYLE':(WEB/'style.css').read_text(),
                 'ENGINE':"/*"+(WEB/'chess.LICENSE').read_text()+"*/\n"+(WEB/'chess.min.js').read_text(),
                 'SCRIPT':(WEB/'app.js').read_text()}.items():
         assert '@@'+k+'@@' in template

@@ -1,0 +1,88 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "Hollow_SL"]
+[Black "matteocannizzo"]
+[Result "1-0"]
+[ECO "C48"]
+[ECOUrl "https://www.chess.com/openings/Four-Knights-Game-Spanish-Variation-Classical-Variation"]
+[UTCDate "2026.12.18"]
+[UTCTime "21:00:23"]
+[WhiteElo "401"]
+[BlackElo "363"]
+[TimeControl "600"]
+[Termination "Hollow_SL won by checkmate"]
+[EndDate "2026.12.18"]
+[EndTime "21:09:45"]
+[Link "https://www.chess.com/game/live/0abc5688-fb26-11f1-bdaf-8dede301000f"]
+[Annotator "Stockfish 19 WASM / 35000 nodi per posizione"]
+[Focus "36"]
+[Theme "Togliere il pezzo che dà matto"]
+[Review "Commento didattico"]
+
+{ [%eval 0.26,13] } { Con il Nero hai avuto un vantaggio netto e varie opportunità di arroccare. Il momento decisivo arriva con la donna in h5. Quale dei due bersagli permette all’avversario di dare matto? }
+1. e4 { [%clk 0:09:58.6] } { [%eval 0.35,13] } 1... Nf6 { [%clk 0:09:59] } { [%eval 0.64,14] } (
+1... c5 { Linea di Stockfish 19. } 2. Nf3 ) 2. Nc3 { [%clk 0:09:54.7] } { [%eval 0.19,15] } ( 2. e5
+{ Linea di Stockfish 19. } 2... Nd5 3. c4 Nb6 4. d4 ) 2... Nc6
+{ [%clk 0:09:56.1] } { [%eval 0.81,13] } ( 2... e5 { Linea di Stockfish 19. } 3. Nf3 Nc6 4. d4 exd4
+) 3. Nf3 { [%clk 0:09:53.9] } { [%eval 0.17,16] } ( 3. d4 { Linea di Stockfish 19. } 3... d6 ) 3...
+e5
+{ [%clk 0:09:53.3] } { [%eval 0.17,12] } { Quattro cavalli. Potresti raggiungere la stessa posizione col Bianco dopo 1.Cc3 e5 2.Cf3 Cc6 3.e4 Cf6. Confronta il ruolo dei due cavalli in entrambi i colori. }
+4. Bb5 { [%clk 0:09:48.7] } { [%eval 0.09,15] } ( 4. d4 { Linea di Stockfish 19. } 4... exd4 ) 4...
+Bc5 { [%clk 0:09:42.9] } { [%eval 0.30,12] } ( 4... Nd4 { Linea di Stockfish 19. } 5. Nxd4 exd4 6.
+e5 dxc3 ) 5. Na4
+{ [%clk 0:09:39.6] } { [%eval -0.11,13] } { Il cavallo a4 attacca l’alfiere c5. L’alfiere bianco b5 tiene il cavallo c6 inchiodato al re. Controlla cosa succede a e5 se cambi in c5 con il pedone d6. }
+( 5. Nxe5 { Linea di Stockfish 19. } 5... Nd4 ) 5... d6 { [%clk 0:09:41.8] } { [%eval 2.39,17] } (
+5... Be7 { Linea di Stockfish 19. } 6. Nc3 ) 6. O-O { [%clk 0:09:30.8] } { [%eval 0.34,14] } ( 6.
+Nxc5 { Linea di Stockfish 19. } 6... dxc5 7. Nxe5
+{ Spostando il pedone d6, il Nero perde la difesa di e5. Il cavallo c6 è ancora inchiodato. } 7...
+Qd4 8. Nxc6 ) 6... Nxe4 { [%clk 0:09:23.8] } { [%eval 1.92,14] } ( 6... Bb6
+{ Linea di Stockfish 19. } 7. Nxb6 ) 7. Qe2 { [%clk 0:09:29] } { [%eval 0.86,14] } ( 7. d4
+{ Linea di Stockfish 19. } 7... Bxd4 ) 7... Bf5 { [%clk 0:09:09] } { [%eval 2.88,16] } ( 7... Bxf2+
+{ Linea di Stockfish 19. } 8. Kh1 ) 8. Ng5 { [%clk 0:09:23.9] } { [%eval -4.53,13] } ( 8. d4
+{ Linea di Stockfish 19. } 8... Bxd4 9. Nxd4 exd4 10. f3 ) 8... Nxg5
+{ [%clk 0:08:58.8] } { [%eval -0.83,12] } { Hai preso il cavallo g5. Dopo questo scambio, prima di prendere altri pedoni, cerca una casa sicura per il re. }
+( 8... Bxf2+ { Linea di Stockfish 19. } 9. Rxf2 ) 9. Qh5 { [%clk 0:09:08.7] } { [%eval -7.05,15] }
+( 9. Nxc5 { Linea di Stockfish 19. } 9... dxc5 ) 9... Bxc2
+{ [%clk 0:08:38.2] } { [%eval -5.66,15] } ( 9... Bg6 { Linea di Stockfish 19. } 10. Qe2 O-O 11.
+Bxc6 bxc6 ) 10. Qg4 { [%clk 0:08:58.5] } { [%eval -8.42,15] } ( 10. d4 { Linea di Stockfish 19. }
+10... Bxd4 11. Bxg5 Qc8 12. Rfc1 ) 10... Qf6 { [%clk 0:08:13.9] } { [%eval -5.93,15] } ( 10... Bxa4
+{ Linea di Stockfish 19. } 11. Bxa4 Ne6 12. Bxc6+ bxc6 ) 11. d4
+{ [%clk 0:08:48.2] } { [%eval -6.43,15] } ( 11. Nxc5 { Linea di Stockfish 19. } 11... Bf5 12. Qg3
+dxc5 13. d4 ) 11... Bxd4 { [%clk 0:08:01.4] } { [%eval -6.54,15] } 12. Bxg5
+{ [%clk 0:08:43] } { [%eval -6.53,15] } 12... Qg6 { [%clk 0:07:29.7] } { [%eval -6.64,15] } ( 12...
+Qf5 { Linea di Stockfish 19. } 13. Qxf5 Bxf5 14. Rac1 Bd7 ) 13. Rfe1
+{ [%clk 0:08:25.2] } { [%eval -7.33,15] } { La torre bianca è arrivata sulla colonna e. Hai ancora diritto di arroccare. …O-O toglie il re dalla colonna e porta in gioco la torre h8. }
+( 13. Qh4 { Linea di Stockfish 19. } 13... O-O 14. Rac1 Bd3 15. Bxd3 ) 13... f6
+{ [%clk 0:07:24.7] } { [%eval -2.22,11] } ( 13... O-O { Linea di Stockfish 19. } 14. Nc3 ( 14. Qh4
+a6 15. Bxc6 bxc6 { Il re nero è lontano dal centro. Lo scambio in c6 non arriva più con scacco. } )
+14... Bxc3 15. bxc3 h6 ) 14. Re2 { [%clk 0:07:13.6] } { [%eval -7.51,18] } ( 14. Bxc6+
+{ Linea di Stockfish 19. } 14... bxc6 ) 14... f5
+{ [%clk 0:06:38.1] } { [%eval -0.46,13] } { Hai impiegato circa 47 secondi su …f5. La spinta attacca la donna ma smette di proteggere e5. Il Bianco poteva rispondere Dxd4. C’era di nuovo l’arrocco corto. }
+( 14... O-O { Linea di Stockfish 19. } 15. Rxc2 Qxc2
+{ La donna g6 protegge c2 lungo f5, e4 e d3. Se la torre prende l’alfiere, puoi ricatturare. } 16.
+Bh6 Bxf2+ ) 15. Qg3 { [%clk 0:07:02.4] } { [%eval -5.62,15] } ( 15. Qxd4 { Linea di Stockfish 19. }
+15... Qxg5 16. Bxc6+ bxc6 17. Nc3 ) 15... Be4 { [%clk 0:05:48.3] } { [%eval -6.19,15] } 16. Qb3
+{ [%clk 0:06:23.1] } { [%eval -7.35,15] } { La donna ha lasciato g3. Chi difende adesso l’alfiere g5? La tua donna in g6 può prenderlo subito. }
+( 16. Bc4 { Linea di Stockfish 19. } 16... h6 17. Be3 f4 18. Bxf4 ) 16... Qh5
+{ [%clk 0:05:33.4] } { [%eval 1.32,13] } ( 16... a6 { Linea di Stockfish 19. } 17. Nc3 axb5 18.
+Nxb5 Na5 ) ( 16... Qxg5 17. Rxe4 fxe4
+{ La donna prende l’alfiere g5 e il pedone f5 controlla e4. Cambiare la torre per l’alfiere e4 non salva il Bianco. }
+) 17. Qe6+ { [%clk 0:06:13.9] } { [%eval -2.71,15] } ( 17. Bxc6+ { Linea di Stockfish 19. } 17...
+Kf8 ) 17... Kf8
+{ [%clk 0:05:28.7] } { [%eval -2.65,15] } { Rf8 è l’unica risposta legale allo scacco. Ora osserva la diagonale g5–f6–e7 e il controllo della donna bianca su g8. }
+18. Bxc6
+{ [%clk 0:06:09.6] } { [%eval -2.91,12] } { Prima di prendere la torre e2, calcola lo scacco che il Bianco può dare con l’alfiere g5. La tua donna può eliminare proprio quell’alfiere. }
+18... Qxe2
+{ [%clk 0:05:05.6] } { [%eval #1,245] } { …Dxe2 lascia Ae7 matto già alla mossa 19. Il Bianco ha allungato con due scacchi di donna prima di giocarlo. Avevi ancora oltre cinque minuti. }
+( 18... Qxg5
+{ Linea di Stockfish 19. } { La torre vale di più, ma l’alfiere g5 può dare matto. Questa cattura lo rimuove subito. }
+19. Bxe4 fxe4
+{ Togli il pezzo che dava matto. Se il Bianco cambia l’altro alfiere, riprendi col pedone. Il Nero resta in vantaggio secondo Stockfish. }
+) 19. Qe7+ { [%clk 0:06:02.8] } { [%eval #2,245] } ( 19. Be7#
+{ Linea di Stockfish 19. } { La donna e6 protegge e7 e controlla g8. L’alfiere c6 controlla e8 e il tuo pedone g7 blocca la fuga del re. }
+) 19... Kg8 { [%clk 0:04:58.1] } { [%eval #2,245] } 20. Qe6+
+{ [%clk 0:05:53.3] } { [%eval #1,245] } 20... Kf8 { [%clk 0:04:56.4] } { [%eval #1,245] } 21. Be7#
+{ [%clk 0:05:49.2] } { [%eval #0] } { La stessa rete di matto era già presente due mosse prima. Riguarda la posizione alla diciottesima e confronta le catture in e2 e g5. }
+1-0

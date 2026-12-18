@@ -22,42 +22,59 @@
 [Review "Commento didattico"]
 
 { [%eval 0.26,13] } { Una posizione favorevole è cambiata in una mossa. Il cavallo in c6 controllava la casa scelta per la donna. }
-1. Nc3 { [%clk 0:10:00] } { [%eval 0.00,14] } ( 1. e4 { Linea di Stockfish 19. } 1... c5 ) 1... d6
-{ [%clk 0:10:00] } { [%eval 0.44,14] } ( 1... d5 { Linea di Stockfish 19. } 2. d4 ) 2. e4
-{ [%clk 0:09:57.2] } { [%eval 0.34,15] } ( 2. d4 { Linea di Stockfish 19. } 2... Nf6 3. e4 e5 4.
-Nf3 ) 2... e6 { [%clk 0:09:56.6] } { [%eval 0.74,14] } ( 2... c5 { Linea di Stockfish 19. } 3. Nf3
-e5 4. Bc4 Be7 ) 3. d3 { [%clk 0:09:55.2] } { [%eval 0.09,14] } ( 3. d4 { Linea di Stockfish 19. }
-3... Nf6 4. Nf3 Nc6 5. Bf4 ) 3... d5 { [%clk 0:09:55.1] } { [%eval 0.40,13] } ( 3... c5
-{ Linea di Stockfish 19. } 4. Nf3 ) 4. f3 { [%clk 0:09:49.4] } { [%eval -0.18,11] } ( 4. d4
-{ Linea di Stockfish 19. } 4... Nf6 ) 4... dxe4 { [%clk 0:09:53] } { [%eval 0.18,15] } ( 4... c5
-{ Linea di Stockfish 19. } 5. g3 h5 6. f4 h4 ) 5. f4 { [%clk 0:09:45.8] } { [%eval -0.44,12] } ( 5.
-dxe4 { Linea di Stockfish 19. } 5... Qxd1+ 6. Kxd1 Nc6 7. Nb5 ) 5... exd3
-{ [%clk 0:09:51.3] } { [%eval -0.15,12] } 6. cxd3 { [%clk 0:09:40.9] } { [%eval -2.28,14] } ( 6.
-Bxd3 { Linea di Stockfish 19. } 6... Nc6 ) 6... Nc6 { [%clk 0:09:37.1] } { [%eval -2.00,13] } (
-6... Bc5 { Linea di Stockfish 19. } 7. Qe2 Nf6 8. Nf3 Nc6 ) 7. g4
-{ [%clk 0:09:39.8] } { [%eval -4.90,16] } ( 7. Be3 { Linea di Stockfish 19. } 7... Bd6 ) 7... Nge7
-{ [%clk 0:09:35.8] } { [%eval -2.98,15] } ( 7... Qh4+ { Linea di Stockfish 19. } 8. Kd2 Bd7 9. Nf3
-Qxg4 ) 8. Bh3 { [%clk 0:09:39.1] } { [%eval -3.81,15] } ( 8. Bg2 { Linea di Stockfish 19. } 8... h5
-) 8... f5 { [%clk 0:09:14.7] } { [%eval -1.77,14] } ( 8... b6 { Linea di Stockfish 19. } 9. Bg2 h5
-10. h3 Bb7 ) 9. g5 { [%clk 0:09:35] } { [%eval -3.20,15] } ( 9. Nf3 { Linea di Stockfish 19. } 9...
-fxg4 10. Bxg4 g6 11. Be3 ) 9... h6 { [%clk 0:08:53.1] } { [%eval -2.90,15] } ( 9... Ng6
-{ Linea di Stockfish 19. } 10. Bg2 Bd6 11. Bxc6+ bxc6 ) 10. Qh5+
-{ [%clk 0:09:31.4] } { [%eval -4.73,16] } ( 10. Nf3 { Linea di Stockfish 19. } 10... hxg5 11. Nxg5
-Ng6 12. Bg2 ) 10... g6 { [%clk 0:08:45.1] } { [%eval -4.48,16] } 11. Qh4
-{ [%clk 0:09:24.1] } { [%eval -6.25,15] } ( 11. Qe2 { Linea di Stockfish 19. } 11... hxg5 12. Bg2
-Nb4 13. Nf3 ) 11... Qxd3 { [%clk 0:08:32.7] } { [%eval -3.82,16] } ( 11... Nb4
-{ Linea di Stockfish 19. } 12. Nf3 Nc2+ 13. Kd1 Nxa1 ) 12. Bf1
-{ [%clk 0:09:06.3] } { [%eval -3.46,14] } 12... hxg5 { [%clk 0:07:34.6] } { [%eval 3.69,14] } (
-12... Qc2 { Linea di Stockfish 19. } 13. Qg3 ) 13. Qxh8 { [%clk 0:09:02] } { [%eval 3.57,15] }
-13... Qxf1+ { [%clk 0:07:22.7] } { [%eval 7.01,14] } ( 13... Qd6 { Linea di Stockfish 19. } 14. Bd2
-Nd5 15. Nh3 Ncb4 ) 14. Kxf1 { [%clk 0:09:00] } { [%eval 7.25,14] } 14... gxf4
-{ [%clk 0:07:21.9] } { [%eval 7.83,14] } ( 14... b5 { Linea di Stockfish 19. } 15. fxg5 b4 16. Nce2
-Bb7 ) 15. Bxf4 { [%clk 0:08:58.4] } { [%eval 7.59,14] } 15... e5
-{ [%clk 0:07:09.5] } { [%eval 9.45,14] } ( 15... b6 { Linea di Stockfish 19. } 16. Bh6 Ba6+ 17. Ke1
-O-O-O ) 16. Bg5 { [%clk 0:08:57.2] } { [%eval 7.97,13] } ( 16. Bh6 { Linea di Stockfish 19. } 16...
-Kd7 17. Bxf8 b6 18. Qg7 ) 16... f4 { [%clk 0:07:07.1] } { [%eval 8.62,15] } ( 16... Be6
-{ Linea di Stockfish 19. } 17. Qf6 Nd8 18. Ke1 Bd7 ) 17. Qf6 { [%clk 0:08:53] } { [%eval 8.00,13] }
-( 17. Bxe7 { Linea di Stockfish 19. } 17... Nxe7 18. Nb5 Kf7 19. Qxe5 ) 17... Bh3+
+1. Nc3
+{ [%clk 0:10:00] } { [%eval 0.00,14] } { Van Geet. Il cavallo controlla e4 e d5. Puoi scegliere il pedone centrale dopo aver visto la risposta del Nero. }
+( 1. e4 { Linea di Stockfish 19. } 1... c5 ) 1... d6 { [%clk 0:10:00] } { [%eval 0.44,14] } ( 1...
+d5 { Linea di Stockfish 19. } 2. d4 ) 2. e4 { [%clk 0:09:57.2] } { [%eval 0.34,15] } ( 2. d4
+{ Linea di Stockfish 19. } 2... Nf6 3. e4 e5 4. Nf3 ) 2... e6
+{ [%clk 0:09:56.6] } { [%eval 0.74,14] } { Il Nero ha spinto due pedoni di un passo e non ha ancora sviluppato pezzi. Hai lo spazio per occupare il centro. Quale spinta libera l’alfiere c1 e affianca il pedone e4? }
+( 2... c5 { Linea di Stockfish 19. } 3. Nf3 e5 4. Bc4 Be7 ) 3. d3
+{ [%clk 0:09:55.2] } { [%eval 0.09,14] } { d3 difende e4, già difeso dal cavallo. Con d4 potevi controllare anche e5 e preparare Cf3. In partita il Nero ottiene il tempo di giocare …d5. }
+( 3. d4 { Linea di Stockfish 19. } 3... Nf6 4. Nf3 Nc6 ( 4... Be7 5. Bd3
+{ Il cavallo in c3 e l’alfiere in d3 difendono e4. Il cavallo f3 sostiene d4. Puoi arroccare corto. }
+) 5. Bf4 ) 3... d5
+{ [%clk 0:09:55.1] } { [%eval 0.40,13] } { Conta gli attacchi a e4. Un pedone nero attacca, il pedone d3 e il cavallo c3 difendono. Non è urgente aggiungere un altro difensore. }
+( 3... c5 { Linea di Stockfish 19. } 4. Nf3 ) 4. f3
+{ [%clk 0:09:49.4] } { [%eval -0.18,11] } { f3 rafforza e4 ma occupa la casa del cavallo g1 e libera la diagonale e1–h4. Se l’avversario cambia al centro, valuta prima la ripresa. }
+( 4. d4 { Linea di Stockfish 19. } 4... Nf6 5. Bg5 dxe4 6. Nxe4
+{ L’alfiere c1 si sviluppa e inchioda il cavallo f6 alla donna d8. Il cavallo c3 può riprendere in e4. }
+) 4... dxe4 { [%clk 0:09:53] } { [%eval 0.18,15] } ( 4... c5 { Linea di Stockfish 19. } 5. g3 h5 6.
+f4 h4 ) 5. f4
+{ [%clk 0:09:45.8] } { [%eval -0.44,12] } { Il pedone appena avanzato poteva riprendere in e4. Con f4 lo lasci passare e il Nero può prendere anche d3. Il pedone nero viene da d7 e ha già preso il tuo pedone e. }
+( 5. dxe4 { Linea di Stockfish 19. } 5... Qxd1+ 6. Kxd1 Nc6 7. Nb5 ) ( 5. fxe4 c5 6. Nf3 Nc6
+{ Con fxe4 ristabilisci la parità materiale e liberi f3. Dopo Cf3 puoi sviluppare l’alfiere f1 e arroccare. }
+) 5... exd3 { [%clk 0:09:51.3] } { [%eval -0.15,12] } 6. cxd3
+{ [%clk 0:09:40.9] } { [%eval -2.28,14] } { Il pedone c2 riprende in d3, ma l’alfiere f1 resta ancora fermo. Con Axd3 recuperavi lo stesso pedone sviluppando un pezzo e sgombrando f1. }
+( 6. Bxd3 { Linea di Stockfish 19. } 6... Nc6 ( 6... Nd7 7. Qe2 Ngf6 8. Nf3
+{ Hai ancora un pedone in meno, ma adesso puoi arroccare corto. Confronta quanti pezzi sono usciti rispetto alla partita. }
+) ) 6... Nc6 { [%clk 0:09:37.1] } { [%eval -2.00,13] } ( 6... Bc5 { Linea di Stockfish 19. } 7. Qe2
+Nf6 8. Nf3 Nc6 ) 7. g4
+{ [%clk 0:09:39.8] } { [%eval -4.90,16] } { Hai speso circa un secondo per g4. Dopo la spinta il pedone g2 non può più andare in g3 per fermare …Dh4+. Il Nero ha giocato …Cge7 e ha bloccato la propria diagonale. Più avanti hai recuperato. }
+( 7. Be3 { Linea di Stockfish 19. } 7... Bd6 ) 7... Nge7 { [%clk 0:09:35.8] } { [%eval -2.98,15] }
+( 7... Qh4+ { Linea di Stockfish 19. } 8. Kd2 Bd7 9. Nf3 ( 9. Bg2 O-O-O
+{ Il re bianco perde l’arrocco. La donna è passata da d8 per e7, f6 e g5. Prima di muovere i pedoni f e g, controlla proprio questa diagonale. }
+) 9... Qxg4 ) 8. Bh3 { [%clk 0:09:39.1] } { [%eval -3.81,15] } ( 8. Bg2 { Linea di Stockfish 19. }
+8... h5 ) 8... f5 { [%clk 0:09:14.7] } { [%eval -1.77,14] } ( 8... b6 { Linea di Stockfish 19. } 9.
+Bg2 h5 10. h3 Bb7 ) 9. g5 { [%clk 0:09:35] } { [%eval -3.20,15] } ( 9. Nf3
+{ Linea di Stockfish 19. } 9... fxg4 10. Bxg4 g6 11. Be3 ) 9... h6
+{ [%clk 0:08:53.1] } { [%eval -2.90,15] } ( 9... Ng6 { Linea di Stockfish 19. } 10. Bg2 Bd6 11.
+Bxc6+ bxc6 ) 10. Qh5+ { [%clk 0:09:31.4] } { [%eval -4.73,16] } ( 10. Nf3
+{ Linea di Stockfish 19. } 10... hxg5 11. Nxg5 Ng6 12. Bg2 ) 10... g6
+{ [%clk 0:08:45.1] } { [%eval -4.48,16] } 11. Qh4 { [%clk 0:09:24.1] } { [%eval -6.25,15] } ( 11.
+Qe2 { Linea di Stockfish 19. } 11... hxg5 12. Bg2 Nb4 13. Nf3 ) 11... Qxd3
+{ [%clk 0:08:32.7] } { [%eval -3.82,16] } ( 11... Nb4 { Linea di Stockfish 19. } 12. Nf3 Nc2+ 13.
+Kd1 Nxa1 ) 12. Bf1 { [%clk 0:09:06.3] } { [%eval -3.46,14] } 12... hxg5
+{ [%clk 0:07:34.6] } { [%eval 3.69,14] } ( 12... Qc2 { Linea di Stockfish 19. } 13. Qg3 ) 13. Qxh8
+{ [%clk 0:09:02] } { [%eval 3.57,15] } 13... Qxf1+ { [%clk 0:07:22.7] } { [%eval 7.01,14] } ( 13...
+Qd6 { Linea di Stockfish 19. } 14. Bd2 Nd5 15. Nh3 Ncb4 ) 14. Kxf1
+{ [%clk 0:09:00] } { [%eval 7.25,14] } 14... gxf4 { [%clk 0:07:21.9] } { [%eval 7.83,14] } ( 14...
+b5 { Linea di Stockfish 19. } 15. fxg5 b4 16. Nce2 Bb7 ) 15. Bxf4
+{ [%clk 0:08:58.4] } { [%eval 7.59,14] } 15... e5 { [%clk 0:07:09.5] } { [%eval 9.45,14] } ( 15...
+b6 { Linea di Stockfish 19. } 16. Bh6 Ba6+ 17. Ke1 O-O-O ) 16. Bg5
+{ [%clk 0:08:57.2] } { [%eval 7.97,13] } ( 16. Bh6 { Linea di Stockfish 19. } 16... Kd7 17. Bxf8 b6
+18. Qg7 ) 16... f4 { [%clk 0:07:07.1] } { [%eval 8.62,15] } ( 16... Be6 { Linea di Stockfish 19. }
+17. Qf6 Nd8 18. Ke1 Bd7 ) 17. Qf6 { [%clk 0:08:53] } { [%eval 8.00,13] } ( 17. Bxe7
+{ Linea di Stockfish 19. } 17... Nxe7 18. Nb5 Kf7 19. Qxe5 ) 17... Bh3+
 { [%clk 0:07:05.3] } { [%eval 10.52,15] } ( 17... Bg4 { Linea di Stockfish 19. } 18. Nb5 O-O-O 19.
 Qf7 Bf5 ) 18. Nxh3 { [%clk 0:08:51.2] } { [%eval 9.58,14] } 18... O-O-O
 { [%clk 0:06:57.4] } { [%eval 9.61,14] } 19. Nb5 { [%clk 0:08:48.3] } { [%eval 9.44,15] } ( 19.

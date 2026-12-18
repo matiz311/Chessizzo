@@ -24,20 +24,29 @@
 { [%eval 0.26,13] } { Hai aperto il centro e dato matto con il cavallo. Riprova l’ottava mossa e cerca il doppio attacco con il pedone e4 alla tredicesima. }
 1. Nc3 { [%clk 0:09:58.5] } { Apertura Van Geet. } { [%eval 0.00,14] } ( 1. e4
 { Linea di Stockfish 19. } 1... c5 ) 1... e5 { [%clk 0:09:57.2] } { [%eval 0.32,14] } ( 1... d5
-{ Linea di Stockfish 19. } 2. d4 ) 2. Nf3 { [%clk 0:09:54.3] } { [%eval 0.20,13] } 2... d6
-{ [%clk 0:09:53.6] } { [%eval 0.49,16] } ( 2... Nc6 { Linea di Stockfish 19. } 3. d4 ) 3. e4
-{ [%clk 0:09:52.7] } { [%eval 0.29,15] } ( 3. d4 { Linea di Stockfish 19. } 3... Nd7 ) 3... Nf6
-{ [%clk 0:09:50.3] } { [%eval 0.41,14] } ( 3... c5 { Linea di Stockfish 19. } 4. Bc4 Be7 5. d3 Nc6
-) 4. Bc4 { [%clk 0:09:43.1] } { [%eval 0.34,14] } ( 4. d4 { Linea di Stockfish 19. } 4... Nbd7 )
-4... h6 { [%clk 0:09:39.8] } { [%eval 0.49,14] } ( 4... Be7 { Linea di Stockfish 19. } 5. d4 ) 5.
-d4
+{ Linea di Stockfish 19. } 2. d4 ) 2. Nf3
+{ [%clk 0:09:54.3] } { [%eval 0.20,13] } { Il cavallo f3 attacca e5, mentre il cavallo c3 controlla d5 ed e4. Guarda come il Nero decide di difendere e5. }
+2... d6
+{ [%clk 0:09:53.6] } { [%eval 0.49,16] } { Con …d6 il Nero sostiene e5 ma chiude la diagonale dell’alfiere f8 oltre d6. Puoi aprire subito il centro o prepararlo con e4 e Ac4. }
+( 2... Nc6 { Linea di Stockfish 19. } 3. d4 ) 3. e4
+{ [%clk 0:09:52.7] } { [%eval 0.29,15] } { e4 è giocabile. Il tuo cavallo in c3 difende il pedone contro …Cf6. Non serve sostenerlo automaticamente con d3. }
+( 3. d4 { Linea di Stockfish 19. } 3... Nd7 ( 3... exd4 4. Nxd4 Nf6 5. e4 Be7 6. Be2
+{ Una seconda strada. Il cavallo f3 riprende in d4 e il cavallo c3 continua a difendere e4. Prepara l’arrocco corto. }
+) ) 3... Nf6 { [%clk 0:09:50.3] } { [%eval 0.41,14] } ( 3... c5 { Linea di Stockfish 19. } 4. Bc4
+Be7 5. d3 Nc6 ) 4. Bc4
+{ [%clk 0:09:43.1] } { [%eval 0.34,14] } { L’alfiere punta f7 e libera f1 per l’arrocco. Ora confronta il tempo che il Nero impiega sul lato di re con quello che ti serve per aprire il centro. }
+( 4. d4 { Linea di Stockfish 19. } 4... Nbd7 ) 4... h6 { [%clk 0:09:39.8] } { [%eval 0.49,14] } (
+4... Be7 { Linea di Stockfish 19. } 5. d4 ) 5. d4
 { [%clk 0:09:34.1] } { Buon momento per occupare il centro. Il Nero ha appena speso un tempo con h6. } { [%eval 0.56,13] }
-5... g5 { [%clk 0:09:28.5] } { [%eval 4.85,15] } ( 5... Nbd7 { Linea di Stockfish 19. } 6. Be3 ) 6.
-dxe5
+5... g5
+{ [%clk 0:09:28.5] } { [%eval 4.85,15] } { Dopo …g5 entrambi i re sono ancora al centro. La tua differenza è nello sviluppo. Hai due cavalli e un alfiere in gioco, il Nero soltanto un cavallo. }
+( 5... Nbd7 { Linea di Stockfish 19. } 6. Be3 ) 6. dxe5
 { [%clk 0:09:29.5] } { Apri il centro mentre il re nero è ancora in e8. Il pedone attacca anche il cavallo f6. } { [%eval 4.52,15] }
 6... dxe5 { [%clk 0:09:27] } { [%eval 5.65,15] } ( 6... Nh5 { Linea di Stockfish 19. } 7. Qd5 Rh7
-8. exd6 Qxd6 ) 7. Qxd8+ { [%clk 0:09:15.8] } { [%eval 5.50,14] } ( 7. Bxf7+
-{ Linea di Stockfish 19. } 7... Ke7 8. Qxd8+ Kxd8 9. h4 ) 7... Kxd8
+8. exd6 Qxd6 ) ( 6... g4 7. exf6 gxf3 8. Qxf3
+{ Se il Nero attacca il cavallo f3, il tuo pedone e5 può prendere il suo cavallo. La donna riprende in f3 e il Bianco conserva due pedoni in più. }
+) 7. Qxd8+ { [%clk 0:09:15.8] } { [%eval 5.50,14] } ( 7. Bxf7+ { Linea di Stockfish 19. } 7... Ke7
+8. Qxd8+ Kxd8 9. h4 ) 7... Kxd8
 { [%clk 0:09:24.2] } { Il re nero ha perso il diritto di arroccare. Fermati qui. Quale dei due pedoni puoi prendere creando una minaccia contro re e torre? } { [%eval 5.14,15] }
 8. Bxf7
 { [%clk 0:08:59.8] } { Guadagni un pedone, ma l'alfiere in f7 può essere inseguito. Confronta la variante con il cavallo. } { [%eval 1.85,15] }

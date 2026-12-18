@@ -69,7 +69,8 @@ function go(k,keep=false){
 function owner(i){
  const n=nodes[i];return n[2]%2===1?0:1
 }
-function draw(lastMove){
+function draw(lastMove){paintBoard(lastMove,engine,selection,flip,$('board'))}
+function paintBoard(lastMove,engine,selection,flip,target){
  const grid=engine.board().flat();if(flip)grid.reverse();
  const legal=selection?engine.moves({square:selection,verbose:true}):[];
  let html='';
@@ -83,7 +84,7 @@ function draw(lastMove){
   html+='<button class="'+cls+'" data-square="'+sq+'" aria-label="'+sq+(p?' '+({k:'Re',q:'Donna',b:'Alfiere',n:'Cavallo',r:'Torre',p:'Pedone'})[p.type]+' '+(p.color==='w'?'bianco':'nero'):'')+'">'+
    (p?'<svg viewBox="0 0 45 45"><use href="#piece'+(p.color==='w'?p.type.toUpperCase():p.type)+'"/></svg>':'')+
    (i%8===0?'<i>'+rank+'</i>':'')+(i>=56?'<span>'+file+'</span>':'')+'</button>';
- });$('board').innerHTML=html;
+ });target.innerHTML=html;
 }
 function clock(w){
  if(custom.length||id!==base||g.tc.startsWith('1/'))return '—';
@@ -124,7 +125,14 @@ function render(){
   if(!id)options='<button data-go="'+g.main[focus-1]+'">'+esc(g.theme||'Da rivedere')+' · '+Math.ceil(focus/2)+'</button>';
   if(alt&&n[6].length===1)options+=choice(n[6][0],'Prosegui →');
  }
+ let match=-1;
+ if(!trial&&!alt&&g.white){
+  const prefix=g.main.slice(1,n[2]+1).map(k=>nodes[k][0]).join(' ');
+  match=lessons.findIndex(v=>v.start===prefix);
+  if(match>=0)options='<button id="linkedLesson">Allenati · Van Geet '+(match+1)+'</button>'+options;
+ }
  $('branches').innerHTML=options;
+ if($('linkedLesson'))$('linkedLesson').onclick=()=>showVG(match);
  lines();
 }
 function termination(x){
@@ -220,7 +228,9 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')previous();
 });
 function view(stats){
- stop();$('studio').hidden=stats;$('progress').hidden=!stats;
+ stop();$('vg').hidden=true;$('vgTab').classList.remove('selected');
+ if(location.hash.startsWith('#van-geet')&&g)history.replaceState(null,'','#'+g.id+'/'+id);
+ $('studio').hidden=stats;$('progress').hidden=!stats;
  $('stats').classList.toggle('selected',stats);$('review').classList.toggle('selected',!stats);
  if(stats)report()
 }
@@ -263,10 +273,76 @@ function report(){
  $('reports').innerHTML=html
 }
 function fromHash(){
+ if(location.hash.startsWith('#van-geet')){
+   const hash=location.hash;
+   if(!g){history.replaceState(null,'','#'+all[0].id+'/0');pick(all[0]);history.replaceState(null,'',hash)}
+   showVG(Number(hash.split('/')[1]||1)-1);return
+ }
  const [slug,i]=location.hash.slice(1).split('/');
  const x=all.find(g=>g.id===slug)||all[0];
- if(x!==g||Number(i)!==id)pick(x,Number(i)||0)
+ if(x!==g||Number(i)!==id||!$("vg").hidden)pick(x,Number(i)||0)
 }
+const lessons=JSON.parse($('vgData').textContent);
+let lesson,li=0,studyBoard,selectedSq='',step,initial,trail,revealed;
+lessons.forEach((v,i)=>$('vgSelect').add(new Option((i+1)+' · '+v.title,i)));
+function showVG(index){
+ stop();
+ li=lessons[index]?index:0;lesson=lessons[li];$('vgSelect').value=li;
+ $('vg').hidden=false;$('studio').hidden=$('progress').hidden=true;
+ $('vgTab').classList.add('selected');
+ for(const k of ['review','stats'])$(k).classList.remove('selected');
+ history.replaceState(null,'','#van-geet/'+(li+1));
+ initial=lesson.start.split(' ').length;trail=(lesson.start+' '+lesson.line).split(' ');
+ const examples=all.filter(x=>x.white&&x.nodes[x.main[1]][0]==='Nc3');
+ const exact=examples.filter(x=>x.main.slice(1,initial+1).map(i=>x.nodes[i][0]).join(' ')===lesson.start);
+ const [wins,draws,losses]=metrics(examples);
+ $('vgScore').textContent=examples.length+' partite · Vittorie '+wins+' · Patte '+draws+' · Sconfitte '+losses;
+ $('vgGames').innerHTML=examples.map(x=>{
+  const same=exact.includes(x);
+  return '<button class="entry" data-game="'+x.id+'" data-pos="'+(same?x.main[initial]:x.main[2]||1)+'"><span class="row"><b>'+esc(enemy(x))+' · '+x.local.slice(0,5)+'</b>'+tag(x)+'</span><p>'+esc(x.nodes[x.main[2]]?'1…'+san(x.nodes[x.main[2]][0])+' · ':'')+esc(x.opening)+(same?' · Questa posizione':'')+'</p></button>';
+ }).join('');
+ $('vgFrom').textContent='LEZIONE '+(li+1)+' / '+lessons.length+'  ·  '+(exact.length?'DALLA TUA PARTITA':'REPERTORIO');
+ $('vgTitle').textContent=lesson.title;$('vgQuestion').textContent=lesson.question;
+ $('vgMore').textContent=li===lessons.length-1?'Ricomincia':'Lezione successiva →';
+ revealed=false;step=initial;
+ $('vgFeedback').textContent='Muovi il Bianco. Tocca un pezzo e poi la casa di arrivo.';
+ drawVG();window.scrollTo(0,0)
+}
+function drawVG(){
+ studyBoard=new Chess();selectedSq='';
+ for(const m of trail.slice(0,step))studyBoard.move(m);
+ paintBoard(studyBoard.history({verbose:true}).at(-1),studyBoard,'',false,$('vgBoard'));
+ $('vgPoint').textContent=step===initial?'Tocca a te':step===0?'Inizio':number([trail[step-1],null,step]);
+ $('vgPrev').disabled=step===0;$('vgNext').disabled=step===(revealed?trail.length:initial);
+ $('vgHint').disabled=revealed;
+ $('vgMoves').innerHTML=trail.slice(0,revealed?trail.length:initial).map((m,i)=>'<button data-step="'+(i+1)+'" class="'+(step===i+1?'here':'')+'">'+esc((i%2?'':(i/2+1)+'. ')+san(m))+'</button>').join('');
+}
+function solveVG(found){
+ step=initial+1;revealed=true;
+ $('vgFeedback').textContent=(found?'Esatto. ':'Soluzione · ')+number([trail[initial],null,step])+'. '+lesson.why;
+ drawVG()
+}
+$('vgBoard').onclick=e=>{
+ const sq=e.target.closest('[data-square]')?.dataset.square;
+ if(!sq||revealed)return;
+ if(step!==initial){step=initial;drawVG();return}
+ const m=selectedSq&&studyBoard.moves({square:selectedSq,verbose:true}).find(m=>m.to===sq);
+ if(m){
+  if(m.san===trail[initial])return solveVG(true);
+  $('vgFeedback').textContent=san(m.san)+' · '+(lesson.other?.[m.san]||'La mossa è legale. Rileggi la domanda e cerca il piano indicato.');
+  selectedSq=''
+ }else selectedSq=selectedSq!==sq&&studyBoard.get(sq)?.color==='w'?sq:'';
+ paintBoard(studyBoard.history({verbose:true}).at(-1),studyBoard,selectedSq,false,$('vgBoard'));
+};
+$('vgTab').onclick=()=>showVG(li);
+$('vgSelect').onchange=()=>showVG(Number($('vgSelect').value));
+$('vgReset').onclick=()=>showVG(li);
+$('vgMore').onclick=()=>showVG((li+1)%lessons.length);
+$('vgHint').onclick=()=>solveVG(false);
+$('vgPrev').onclick=()=>{if(step>0)step--;drawVG()};
+$('vgNext').onclick=()=>{if(step<(revealed?trail.length:initial))step++;drawVG()};
+$('vgMoves').onclick=e=>{if(e.target.dataset.step){step=Number(e.target.dataset.step);drawVG()}};
+
 async function start(){
  const bytes=Uint8Array.from(atob($('data').textContent.trim()),c=>c.charCodeAt(0));
  const unpack=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));

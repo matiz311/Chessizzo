@@ -25,19 +25,28 @@
 1. Nc3 { [%clk 0:09:59.9] } { Apertura Van Geet. } { [%eval 0.00,14] } ( 1. e4
 { Linea di Stockfish 19. } 1... c5 ) 1... e5 { [%clk 0:09:54.6] } { [%eval 0.32,14] } ( 1... d5
 { Linea di Stockfish 19. } 2. d4 ) 2. Nf3 { [%clk 0:09:58.8] } { [%eval 0.20,13] } 2... Nc6
-{ [%clk 0:09:53.3] } { [%eval 0.25,14] } 3. d4
-{ [%clk 0:09:57.7] } { Metti subito pressione sul pedone e5. } { [%eval 0.26,14] } 3... d5
-{ [%clk 0:09:52.6] } { [%eval 1.06,14] } ( 3... exd4 { Linea di Stockfish 19. } 4. Nxd4 ) 4. e4
-{ [%clk 0:09:49.4] } { Prima di aggiungere un altro pedone al centro, valuta le due catture in e5. } { [%eval -0.05,15] }
-( 4. Nxe5 Nxe5 5. dxe5 { Guadagni il pedone e5 con un cambio di cavalli. } ) 4... exd4
-{ [%clk 0:09:48.4] } { [%eval 0.60,16] } ( 4... dxe4 { Linea di Stockfish 19. } 5. Nxe4 ) 5. Nxd5
-{ [%clk 0:09:44.1] } { [%eval 0.78,11] } 5... Be6 { [%clk 0:09:30.3] } { [%eval 0.86,11] } ( 5...
-Nf6 { Linea di Stockfish 19. } 6. Bc4 ) 6. Bc4 { [%clk 0:09:42.6] } { [%eval 1.43,12] } 6... b5
-{ [%clk 0:09:14.7] } { Il pedone attacca l'alfiere c4. Puoi prenderlo o creare una minaccia ancora più forte. } { [%eval 5.28,17] }
+{ [%clk 0:09:53.3] } { [%eval 0.25,14] } { Rispetto alla partita contro innests cambia il difensore di e5. Ora è il cavallo c6. Il tuo pedone d può aggiungere un secondo attaccante a e5. }
+3. d4 { [%clk 0:09:57.7] } { Metti subito pressione sul pedone e5. } { [%eval 0.26,14] } 3... d5
+{ [%clk 0:09:52.6] } { [%eval 1.06,14] } { Guarda e5 prima di spingere e4. Il tuo cavallo f3 e il pedone d4 attaccano e5. Il cavallo c6 è il solo difensore nero. Calcola tutte le riprese. }
+( 3... exd4 { Linea di Stockfish 19. } 4. Nxd4 Nf6 5. Nxc6 bxc6 6. e4
+{ Se il Nero cambia in d4, riprendi con il cavallo f3. In questa linea il cambio in c6 modifica i pedoni del Nero e puoi occupare e4. }
+) 4. e4
+{ [%clk 0:09:49.4] } { Prima di aggiungere un altro pedone al centro, valuta le due catture in e5. } { [%eval -0.05,15] } { e4 permette …dxe4. Qui entrambe le catture in e5 erano interessanti. La più semplice da calcolare parte dal cavallo f3. }
+( 4. Nxe5 Nxe5 5. dxe5 { Guadagni il pedone e5 con un cambio di cavalli. } 5... c6
+{ Il cavallo bianco è stato cambiato col cavallo nero. In più è sparito il pedone nero e5. Hai un pedone in più, ma devi ancora sviluppare i tuoi alfieri. }
+) ( 4. dxe5 Bb4 5. Bd2
+{ Anche il pedone può prendere. Con …Ab4 il Nero inchioda il cavallo c3 al re. Ad2 interrompe l’inchiodatura. }
+) 4... exd4 { [%clk 0:09:48.4] } { [%eval 0.60,16] } ( 4... dxe4 { Linea di Stockfish 19. } 5. Nxe4
+) 5. Nxd5 { [%clk 0:09:44.1] } { [%eval 0.78,11] } 5... Be6
+{ [%clk 0:09:30.3] } { [%eval 0.86,11] } ( 5... Nf6 { Linea di Stockfish 19. } 6. Bc4 ) 6. Bc4
+{ [%clk 0:09:42.6] } { [%eval 1.43,12] } 6... b5
+{ [%clk 0:09:14.7] } { Il pedone attacca l'alfiere c4. Puoi prenderlo o creare una minaccia ancora più forte. } { [%eval 5.28,17] } { Il pedone b5 attacca l’alfiere c4. Prima di cercare un contrattacco, verifica se puoi semplicemente catturare quel pedone con un vantaggio di sviluppo. }
 ( 6... Bc5 { Linea di Stockfish 19. } 7. Bf4 ) 7. Bg5
 { [%clk 0:09:41.1] } { Il tuo secondo alfiere attacca la donna. Il Nero può ancora difenderla. } { [%eval 3.86,14] }
-( 7. Bxb5 { L'alfiere prende il pedone che lo minaccia e inchioda il cavallo c6 al re e8. } ) 7...
-bxc4 { [%clk 0:09:12.2] } { [%eval 7.63,15] } ( 7... Nge7 8. Bxb5
+( 7. Bxb5 { L'alfiere prende il pedone che lo minaccia e inchioda il cavallo c6 al re e8. } 7...
+Bxd5 8. exd5 Qxd5 9. Qe2+
+{ Il cavallo c6 è inchiodato dall’alfiere b5. Lo scacco sulla colonna e guadagna tempo prima dell’arrocco. }
+) 7... bxc4 { [%clk 0:09:12.2] } { [%eval 7.63,15] } ( 7... Nge7 8. Bxb5
 { Il cavallo si interpone. Puoi ancora prendere in b5. } ) 8. Bxd8
 { [%clk 0:09:39.2] } { [%eval 7.79,15] } 8... Bxd5
 { [%clk 0:09:10.6] } { La donna è caduta. Conta anche i pezzi che puoi riprendere con il pedone e4. } { [%eval 7.69,15] }
