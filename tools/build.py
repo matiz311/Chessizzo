@@ -36,6 +36,7 @@ def read(path):
     assert board.fen()==chess.STARTING_FEN
     nodes=[]
     main=[]
+    mates=[]
     def visit(n, parent, live):
         idx=len(nodes)
         san=''
@@ -47,6 +48,10 @@ def read(path):
         ev=None
         if live:
             main.append(idx)
+            if board.turn==white and n.variations:
+                winning=[board.san(m) for m in board.legal_moves if board.gives_check(m) and board.san(m).endswith('#')]
+                if winning:
+                    mates.append([idx, n.variations[0].san() in winning, winning])
             assert n.eval() is not None, (path,idx)
             s=n.eval().white()
             ev=s.score() if not s.is_mate() else '#'+str(s.mate())
@@ -64,7 +69,7 @@ def read(path):
     assert not outcome or outcome.result()==h['Result'],path
     assert len(main)>1
     result={'1-0':1,'0-1':-1,'1/2-1/2':0}[h['Result']]*(1 if white else -1)
-    return dict(focus=int(h.get('Focus','0')),theme=h.get('Theme',''),id=path.stem,stamp=dt.isoformat(),local=dt.astimezone(ROME).strftime("%d/%m/%Y %H:%M:%S"),
+    return dict(mates=mates,focus=int(h.get('Focus','0')),theme=h.get('Theme',''),id=path.stem,stamp=dt.isoformat(),local=dt.astimezone(ROME).strftime("%d/%m/%Y %H:%M:%S"),
                 names=[h['White'],h['Black']],ratings=[h.get('WhiteElo','–'),h.get('BlackElo','–')],
                 white=white,score=result,tc=h['TimeControl'],eco=h.get('ECO','—'),opening=opening(h),
                 url=h['Link'],end=h.get('Termination',''),review=bool(h.get('Review')),nodes=nodes,main=main,pgn=raw)

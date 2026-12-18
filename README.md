@@ -16,6 +16,8 @@ Apri il file HTML scaricato in un browser recente. Tutte le partite sono incluse
 
 ## Progressi
 
+Con almeno dieci partite nei filtri, la pagina confronta le ultime cinque con le cinque precedenti. Il conteggio dei matti in una esamina tutte le mosse legali di Matteo e conta ogni posizione una sola volta, anche con più soluzioni. Seleziona un matto mancato per provarlo direttamente sulla scacchiera. Ogni mossa che dà matto è accettata.
+
 Filtra per mese, ritmo e colore. I dati sono mostrati in ordine di inizio, con orario italiano e ora legale automatica. Prima mossa e classificazione finale di apertura possono divergere per trasposizione. Il rating proviene dal PGN di ciascuna partita. La partita giornaliera è separata dalle rapide.
 
 Il conteggio dei cali confronta la valutazione prima e dopo ciascuna mossa di Matteo, dal suo punto di vista. Conta i peggioramenti di almeno 150 centesimi di pedone dopo aver limitato le stime a ±1000 e assegnato ±1000 al matto. Il rapporto è normalizzato su 100 mosse di Matteo. È una misura descrittiva interna, sensibile alla profondità e alle posizioni già vinte o perse. Non misura la precisione ufficiale di Chess.com. Meglio confrontare campioni ampi dello stesso ritmo.

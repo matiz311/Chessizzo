@@ -31,6 +31,7 @@ jobs:
           npm install --ignore-scripts --no-save --no-audit --no-fund stockfish@19.0.2
           python tools/sync.py
           python tools/build.py
+          node tools/check.cjs
       - name: Salva i dati aggiornati
         run: |
           git add -- partite index.html ARCHIVIO.md

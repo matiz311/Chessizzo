@@ -11,6 +11,7 @@ const val=x=>typeof x==='number'?Math.max(-1000,Math.min(1000,x)):String(x).incl
 const fmt=x=>typeof x==='number'?(x>0?'+':'')+(x/100).toFixed(2).replace('.',','):x==null?'—':x==='#'||x==='-#'?'Matto':x.replace('#-','−M').replace('#','M');
 const dot=w=>'<i class="dot '+(w?'':'black')+'"></i> ';
 const pad=n=>String(n).padStart(2,'0');
+let practice=false;
 let all,g,nodes,id,tab=0,flip=false,engine,selection='',custom=[],timer,focus,base,original,graph;
 function gameList(){
  const q=$('search').value.toLowerCase(),side=$('side').value,res=$('outcome').value;
@@ -55,7 +56,7 @@ function historyOf(target){
 function go(k,keep=false){
  if(!keep)stop();
  if(k==null)return;
- id=k;custom=[];selection='';engine=new Chess();
+ practice=false;id=k;custom=[];selection='';engine=new Chess();
  base=0;original=0;
  for(const i of historyOf(id)){
   engine.move(nodes[i][0]);
@@ -159,10 +160,29 @@ function lines(){
 function stop(){clearInterval(timer);timer=null;$('auto').textContent='▶︎';$('auto').setAttribute('aria-label','Riproduci')}
 function previous(){stop();if(custom.length){engine.undo();custom.pop();selection='';render()}else go(nodes[id][1])}
 function next(keep=false){if(!custom.length)go(nodes[id][6][0],keep);if(!nodes[id][6].length)stop()}
+function exercise(){
+ practice=true; stop();selection='';draw(engine.history({verbose:true}).at(-1));
+ $('label').textContent='Allenamento · matto in una';
+ $('comment').textContent='Trova il matto sulla scacchiera. Tocca il pezzo e poi la casa di arrivo.';
+ $('branches').innerHTML='<button id="solution">Mostra soluzione</button>';
+ $('solution').onclick=()=>{
+  const answers=g.mates.find(a=>a[0]===id)[2];
+  const k=nodes[id][6].find(i=>answers.includes(nodes[i][0]));
+  if(k!=null)go(k);else move(engine.moves({verbose:true}).find(m=>answers.includes(m.san)));
+ };
+ $('lines').innerHTML='<div class="empty">Le mosse sono nascoste durante la prova. Per uscire, torna in partita.</div>';
+ $('back').hidden=false;
+}
 function move(m){
+ if(practice&&!m.san.endsWith('#')){
+  selection='';draw(engine.history({verbose:true}).at(-1));
+  $('comment').textContent=san(m.san)+' non dà matto. Cerca un altro scacco e controlla le case di fuga.';
+  return;
+ }
+ const solved=practice;practice=false;
  const found=nodes[id][6].find(k=>nodes[k][0]===m.san);
- if(!custom.length&&found!=null)return go(found);
- custom.push(engine.move(m.san));selection='';render()
+ if(!custom.length&&found!=null){go(found);if(solved)$('label').textContent='Matto trovato · '+san(m.san);return}
+ custom.push(engine.move(m.san));selection='';render();if(solved)$('label').textContent='Matto trovato · '+san(m.san)
 }
 $('board').onclick=e=>{
  const sq=e.target.closest('[data-square]')?.dataset.square;if(!sq||engine.isGameOver())return;
@@ -176,18 +196,23 @@ $('board').onclick=e=>{
 $('auto').onclick=()=>{if(timer)return stop();$('auto').textContent='Ⅱ';$('auto').setAttribute('aria-label','Pausa');timer=setInterval(()=>next(true),1050)};
 $('prev').onclick=previous;$('next').onclick=()=>next();$('first').onclick=()=>go(0);
 $('last').onclick=()=>{let k=id;while(nodes[k][6].length)k=nodes[k][6][0];go(k)};
-$('flip').onclick=()=>{flip=!flip;render()};$('back').onclick=()=>go(custom.length?id:original);
+$('flip').onclick=()=>{flip=!flip;render();if(practice)exercise()};$('back').onclick=()=>go(custom.length?id:original);
 $('focus').onclick=()=>{tab=0;go(g.main[id===g.main[focus-1]?focus:focus-1])};
 $('evaluation').onclick=e=>{const r=$('evaluation').getBoundingClientRect();go(g.main[Math.round((g.main.length-1)*(e.clientX-r.left)/r.width)])};
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([g.pgn],{type:'application/x-chess-pgn'}));a.download=g.id+'.pgn';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
 for(const k of ['search','side','outcome'])$(k).oninput=gameList;
 $('open').onclick=()=>$('archive').classList.add('visible');
 $('close').onclick=()=>$('archive').classList.remove('visible');
-['lineTab','branchTab','noteTab'].forEach((v,i)=>$(v).onclick=()=>{tab=i;lines()});
+['lineTab','branchTab','noteTab'].forEach((v,i)=>$(v).onclick=()=>{tab=i;if(!practice)lines()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-go],[data-game]');if(!b)return;
- if(b.dataset.game)pick(all.find(x=>x.id===b.dataset.game),Number(b.dataset.pos||0));
- else go(Number(b.dataset.go));
+ if(b.dataset.game){
+  pick(all.find(x=>x.id===b.dataset.game),Number(b.dataset.pos||0));
+  if(b.hasAttribute('data-drill'))exercise();
+ }else{
+  go(Number(b.dataset.go));
+  if(innerWidth<=735&&$('board').getBoundingClientRect().top<0)$('play').scrollIntoView();
+ }
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')$('archive').classList.remove('visible');
@@ -210,6 +235,17 @@ function report(){
  if(!xs.length){$('reports').innerHTML='<div class="card">Nessuna partita per questa combinazione di filtri.</div>';return}
  const [w,d,l,points,rate]=metrics(xs),stats=[['Partite',xs.length],['Vinte · patte · perse',w+' · '+d+' · '+l],['Punti ottenuti',points],['Cali ogni 100 mosse',rate]];
  let html='<div class="metrics">'+stats.map(([a,b])=>'<div class="card"><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>';
+ const chances=xs.flatMap(x=>x.mates.map(m=>[x,...m]));
+ const missed=chances.filter(a=>!a[2]);
+ if(chances.length){
+  html+='<div class="card"><h2>Matto in una · '+(chances.length-missed.length)+' su '+chances.length+' trovati</h2><small>Ogni posizione con un matto immediato conta una volta. Riprova quelli sfuggiti senza vedere la soluzione.</small><div class="drills">';
+  for(const [x,k] of missed)html+='<button class="chip" data-drill data-game="'+x.id+'" data-pos="'+k+'">'+esc(enemy(x))+' · '+x.local.slice(0,5)+' · mossa '+(1+Math.floor(x.nodes[k][2]/2))+' →</button>';
+  html+='</div></div>';
+ }
+ if(xs.length>=10){
+  const before=metrics(xs.slice(5,10)),after=metrics(xs.slice(0,5));
+  html+='<div class="card"><h2>Le ultime 5 rispetto alle 5 precedenti</h2><table><tr><th>Periodo</th><th>Punti</th><th>Cali / 100 mosse</th></tr><tr><td>Ultime 5</td><td>'+after[3]+'</td><td>'+after[4]+'</td></tr><tr><td>5 precedenti</td><td>'+before[3]+'</td><td>'+before[4]+'</td></tr></table><small>Il confronto usa i filtri selezionati. Un campione così piccolo può oscillare molto.</small></div>';
+ }
  const recent=xs.slice(0,20).reverse(),values=recent.map(x=>+rating(x)).filter(Number.isFinite),min=Math.min(...values),max=Math.max(...values);
  html+='<div class="card"><h2>Rating Chess.com · '+esc(tc(xs[0].tc))+'</h2><small>Valore riportato nei PGN, in ordine di inizio. Seleziona una barra per aprire la partita.</small><div class="trend">';
  for(const x of recent){
