@@ -1,0 +1,96 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "matteocannizzo"]
+[Black "RAVEA3"]
+[Result "1-0"]
+[ECO "A00"]
+[ECOUrl "https://www.chess.com/openings/Van-Geet-Opening-Reversed-Nimzowitsch-Napoleon-Attack"]
+[UTCDate "2026.12.18"]
+[UTCTime "20:27:00"]
+[WhiteElo "397"]
+[BlackElo "337"]
+[TimeControl "600"]
+[Termination "matteocannizzo won by checkmate"]
+[EndDate "2026.12.18"]
+[EndTime "20:31:44"]
+[Link "https://www.chess.com/game/live/60db66d5-fb21-11f1-9f33-71682101000f"]
+[Review "Commento didattico"]
+[Annotator "Stockfish 19 WASM / 35000 nodi per posizione"]
+[Focus "41"]
+[Theme "Matto in una"]
+
+{ [%eval 0.26,13] } { Il pedone c6 protegge b7 e d7. È il filo che unisce i matti disponibili dalla diciannovesima mossa fino a Db7. }
+1. Nc3 { [%clk 0:09:59.9] } { Apertura Van Geet. } { [%eval 0.00,14] } ( 1. e4
+{ Linea di Stockfish 19. } 1... c5 ) 1... e5 { [%clk 0:09:54.6] } { [%eval 0.32,14] } ( 1... d5
+{ Linea di Stockfish 19. } 2. d4 ) 2. Nf3 { [%clk 0:09:58.8] } { [%eval 0.20,13] } 2... Nc6
+{ [%clk 0:09:53.3] } { [%eval 0.25,14] } 3. d4
+{ [%clk 0:09:57.7] } { Metti subito pressione sul pedone e5. } { [%eval 0.26,14] } 3... d5
+{ [%clk 0:09:52.6] } { [%eval 1.06,14] } ( 3... exd4 { Linea di Stockfish 19. } 4. Nxd4 ) 4. e4
+{ [%clk 0:09:49.4] } { Prima di aggiungere un altro pedone al centro, valuta le due catture in e5. } { [%eval -0.05,15] }
+( 4. Nxe5 Nxe5 5. dxe5 { Guadagni il pedone e5 con un cambio di cavalli. } ) 4... exd4
+{ [%clk 0:09:48.4] } { [%eval 0.60,16] } ( 4... dxe4 { Linea di Stockfish 19. } 5. Nxe4 ) 5. Nxd5
+{ [%clk 0:09:44.1] } { [%eval 0.78,11] } 5... Be6 { [%clk 0:09:30.3] } { [%eval 0.86,11] } ( 5...
+Nf6 { Linea di Stockfish 19. } 6. Bc4 ) 6. Bc4 { [%clk 0:09:42.6] } { [%eval 1.43,12] } 6... b5
+{ [%clk 0:09:14.7] } { Il pedone attacca l'alfiere c4. Puoi prenderlo o creare una minaccia ancora più forte. } { [%eval 5.28,17] }
+( 6... Bc5 { Linea di Stockfish 19. } 7. Bf4 ) 7. Bg5
+{ [%clk 0:09:41.1] } { Il tuo secondo alfiere attacca la donna. Il Nero può ancora difenderla. } { [%eval 3.86,14] }
+( 7. Bxb5 { L'alfiere prende il pedone che lo minaccia e inchioda il cavallo c6 al re e8. } ) 7...
+bxc4 { [%clk 0:09:12.2] } { [%eval 7.63,15] } ( 7... Nge7 8. Bxb5
+{ Il cavallo si interpone. Puoi ancora prendere in b5. } ) 8. Bxd8
+{ [%clk 0:09:39.2] } { [%eval 7.79,15] } 8... Bxd5
+{ [%clk 0:09:10.6] } { La donna è caduta. Conta anche i pezzi che puoi riprendere con il pedone e4. } { [%eval 7.69,15] }
+9. exd5 { [%clk 0:09:36.3] } { [%eval 7.71,14] } 9... Kxd8 { [%clk 0:09:08.6] } { [%eval 8.79,14] }
+( 9... Bb4+ { Linea di Stockfish 19. } 10. Kf1 Nxd8 11. Qxd4 Nf6 ) 10. dxc6
+{ [%clk 0:09:34.9] } { Segui questo pedone. Ha preso alfiere e cavallo e ora protegge b7 e d7, le due case chiave per il matto. } { [%eval 9.15,14] }
+10... Nf6 { [%clk 0:08:57.7] } { [%eval 9.89,15] } ( 10... Ke8 { Linea di Stockfish 19. } 11. Qxd4
+Bb4+ 12. c3 Bd6 ) 11. Qxd4+
+{ [%clk 0:09:33.4] } { Recuperi il pedone con scacco e porti la donna al centro. } { [%eval 10.05,15] }
+11... Kc8 { [%clk 0:08:51] } { [%eval 10.48,15] } ( 11... Bd6 { Linea di Stockfish 19. } 12. O-O-O
+Re8 13. Qxc4 Re7 ) 12. Ne5 { [%clk 0:09:28.7] } { [%eval 8.87,14] } ( 12. O-O-O
+{ Linea di Stockfish 19. } 12... Bd6 13. Qxc4 a5 14. Rd4 ) 12... Be7
+{ [%clk 0:08:37.5] } { Prima di dare scacco in d7, controlla il cavallo nero in f6. Cosa può catturare? } { [%eval 9.88,14] }
+( 12... Bd6 { Linea di Stockfish 19. } 13. O-O-O a6 14. Rhe1 Re8 ) 13. Qd7+
+{ [%clk 0:09:25.6] } { Lo scacco consente al Nero di prendere la donna. Dopo la ripresa hai ancora un forte vantaggio grazie al pedone passato, ma puoi conservare molto di più. } { [%eval 4.66,16] }
+( 13. O-O-O { Metti il re al sicuro e aggiungi la torre all'attacco lungo la colonna d. } ) ( 13.
+Qxc4 { Linea di Stockfish 19. } 13... a5 14. O-O-O a4 15. Qxf7 ) 13... Kb8
+{ [%clk 0:08:24.5] } { Il re si sposta e ti lascia anche l'alfiere. } { [%eval 10.51,15] } ( 13...
+Nxd7 14. cxd7+ Kb7 15. Nxc4
+{ Hai ancora un pedone a un passo dalla promozione, ma hai dovuto dare la donna per un cavallo. } )
+14. Qxe7 { [%clk 0:09:17.1] } { [%eval 10.99,15] } 14... Nd5
+{ [%clk 0:08:15.5] } { [%eval 10.92,14] } 15. Nd7+ { [%clk 0:09:05.9] } { [%eval 10.34,15] } ( 15.
+Qxf7 { Linea di Stockfish 19. } 15... Nf6 16. Kd1 Rd8+ 17. Nd7+ ) 15... Kc8
+{ [%clk 0:08:11.6] } { [%eval 10.68,15] } 16. Qxf7 { [%clk 0:08:50.5] } { [%eval 13.93,15] } 16...
+Nf6 { [%clk 0:07:47.4] } { [%eval 11.78,14] } ( 16... c3 { Linea di Stockfish 19. } 17. Nf8 ) 17.
+O-O-O
+{ [%clk 0:08:47.3] } { L'arrocco lungo porta la torre sulla colonna d. Se il Nero cambia i cavalli, la torre entra in settima traversa. } { [%eval 13.22,15] }
+( 17. Nxf6 { Linea di Stockfish 19. } 17... gxf6 18. Qd7+ Kb8 19. O-O-O ) 17... Nxd7
+{ [%clk 0:07:44.8] } { [%eval #3,38] } ( 17... a6 { Linea di Stockfish 19. } 18. Rhe1 c3 19. Re7
+Rg8 ) 18. Rxd7 { [%clk 0:08:44.6] } { [%eval #3,42] } ( 18. Qxd7+ Kb8 19. Qd8+ Rxd8 20. Rxd8#
+{ Matto in tre. La torre d1 è già pronta per il colpo finale. } ) 18... Rd8
+{ [%clk 0:07:42.1] } { Esercizio 1. Matto in due. Come puoi obbligare il re a spostarsi in d8? } { [%eval #2,245] }
+( 18... Kb8 { Linea di Stockfish 19. } 19. Rxc7 a5 20. Rb7+ Kc8 ) 19. Rxc7+
+{ [%clk 0:08:43.5] } { Anche così il matto è forzato, ma richiede una mossa in più. } { [%eval #2,245] }
+( 19. Rxd8+ Kxd8 20. Qd7#
+{ L'unica risposta alla cattura della torre porta il re sopra d7. Il pedone c6 difende la donna. }
+) 19... Kb8
+{ [%clk 0:07:35.5] } { Esercizio 2. Matto in due. Quale casa vicino al re è protetta dal pedone c6? } { [%eval #2,245] }
+20. Qxg7
+{ [%clk 0:08:25.3] } { Prendi un altro pedone. La minaccia di matto rimane, ma potevi già dare scacco. } { [%eval #2,245] }
+( 20. Rb7+ Kc8 21. Qc7# { Il pedone protegge la torre b7, che a sua volta protegge la donna c7. } )
+( 20. Rc8+ { Linea di Stockfish 19. } 20... Rxc8 21. Qb7# ) 20... Rc8
+{ [%clk 0:07:31.3] } { Esercizio 3. Ora c8 è occupata dalla torre nera. Trova il matto in una. } { [%eval #1,245] }
+( 20... c3 { Linea di Stockfish 19. } 21. Rb7+ Kc8 22. Qc7# ) 21. Re1
+{ [%clk 0:08:15.6] } { Hai ancora matto forzato in tre. Potevi chiudere subito con la torre in c7. } { [%eval #2,245] }
+( 21. Rb7#
+{ La torre bianca è protetta dal pedone c6. Il Nero si è chiuso da solo la via di fuga in c8. } )
+21... Rxc7 { [%clk 0:07:30.2] } { [%eval #2,245] } 22. Re8+
+{ [%clk 0:08:14.8] } { L'unica risposta è riportare la torre nera in c8. } { [%eval #1,245] } 22...
+Rc8
+{ [%clk 0:07:26.4] } { Ci sono tre matti in una. Trovali tutti con la donna. } { [%eval #1,245] }
+23. Qb7#
+{ [%clk 0:08:09.3] } { Il pedone c6 protegge la donna in b7. La torre c8 è inchiodata al re dalla torre e8. } { [%eval #0] }
+( 23. Qe5#
+{ La donna dà scacco lungo la diagonale e5-d6-c7-b8. La torre c8 non può bloccare in c7 perché esporrebbe il re alla torre e8. }
+) ( 23. Qg3# { Stessa diagonale, due case più indietro. } ) 1-0

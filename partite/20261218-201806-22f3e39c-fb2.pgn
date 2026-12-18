@@ -1,0 +1,78 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.18"]
+[Round "-"]
+[White "matteocannizzo"]
+[Black "innests"]
+[Result "1-0"]
+[ECO "B07"]
+[ECOUrl "https://www.chess.com/openings/Pirc-Defense-Modern-Defense-Geller-System-2...Nf6-3.Nc3-e5-4.Bc4"]
+[UTCDate "2026.12.18"]
+[UTCTime "20:18:06"]
+[WhiteElo "362"]
+[BlackElo "324"]
+[TimeControl "600"]
+[Termination "matteocannizzo won by checkmate"]
+[EndDate "2026.12.18"]
+[EndTime "20:21:45"]
+[Link "https://www.chess.com/game/live/22f3e39c-fb20-11f1-898e-5a07d901000f"]
+[Review "Commento didattico"]
+[Annotator "Stockfish 19 WASM / 35000 nodi per posizione"]
+[Focus "25"]
+[Theme "La forchetta di pedone"]
+
+{ [%eval 0.26,13] } { Hai aperto il centro e dato matto con il cavallo. Riprova l’ottava mossa e cerca il doppio attacco con il pedone e4 alla tredicesima. }
+1. Nc3 { [%clk 0:09:58.5] } { Apertura Van Geet. } { [%eval 0.00,14] } ( 1. e4
+{ Linea di Stockfish 19. } 1... c5 ) 1... e5 { [%clk 0:09:57.2] } { [%eval 0.32,14] } ( 1... d5
+{ Linea di Stockfish 19. } 2. d4 ) 2. Nf3 { [%clk 0:09:54.3] } { [%eval 0.20,13] } 2... d6
+{ [%clk 0:09:53.6] } { [%eval 0.49,16] } ( 2... Nc6 { Linea di Stockfish 19. } 3. d4 ) 3. e4
+{ [%clk 0:09:52.7] } { [%eval 0.29,15] } ( 3. d4 { Linea di Stockfish 19. } 3... Nd7 ) 3... Nf6
+{ [%clk 0:09:50.3] } { [%eval 0.41,14] } ( 3... c5 { Linea di Stockfish 19. } 4. Bc4 Be7 5. d3 Nc6
+) 4. Bc4 { [%clk 0:09:43.1] } { [%eval 0.34,14] } ( 4. d4 { Linea di Stockfish 19. } 4... Nbd7 )
+4... h6 { [%clk 0:09:39.8] } { [%eval 0.49,14] } ( 4... Be7 { Linea di Stockfish 19. } 5. d4 ) 5.
+d4
+{ [%clk 0:09:34.1] } { Buon momento per occupare il centro. Il Nero ha appena speso un tempo con h6. } { [%eval 0.56,13] }
+5... g5 { [%clk 0:09:28.5] } { [%eval 4.85,15] } ( 5... Nbd7 { Linea di Stockfish 19. } 6. Be3 ) 6.
+dxe5
+{ [%clk 0:09:29.5] } { Apri il centro mentre il re nero è ancora in e8. Il pedone attacca anche il cavallo f6. } { [%eval 4.52,15] }
+6... dxe5 { [%clk 0:09:27] } { [%eval 5.65,15] } ( 6... Nh5 { Linea di Stockfish 19. } 7. Qd5 Rh7
+8. exd6 Qxd6 ) 7. Qxd8+ { [%clk 0:09:15.8] } { [%eval 5.50,14] } ( 7. Bxf7+
+{ Linea di Stockfish 19. } 7... Ke7 8. Qxd8+ Kxd8 9. h4 ) 7... Kxd8
+{ [%clk 0:09:24.2] } { Il re nero ha perso il diritto di arroccare. Fermati qui. Quale dei due pedoni puoi prendere creando una minaccia contro re e torre? } { [%eval 5.14,15] }
+8. Bxf7
+{ [%clk 0:08:59.8] } { Guadagni un pedone, ma l'alfiere in f7 può essere inseguito. Confronta la variante con il cavallo. } { [%eval 1.85,15] }
+( 8. Nxe5 { Minacci Cxf7+ con una forchetta a re e torre. L'alfiere c4 protegge f7. } 8... Rh7 9.
+h4 { La torre si è spostata per evitare la forchetta. Ora puoi attaccare il pedone g5. } ) 8... Rh7
+{ [%clk 0:09:17] } { [%eval 2.80,16] } ( 8... Bd6 9. Be3 Ke7 10. Bb3
+{ Il Nero sviluppa l'alfiere e il re minaccia di prendere l'alfiere f7, che deve ritirarsi. } ) 9.
+Bg6 { [%clk 0:08:48.3] } { [%eval 3.15,16] } 9... Rg7 { [%clk 0:09:08.7] } { [%eval 2.94,16] } 10.
+Nxe5
+{ [%clk 0:08:24.6] } { La mossa più interessante della partita. Prendi il pedone e difendi l'alfiere g6 senza spostarlo. } { [%eval 3.60,16] }
+10... Rxg6 { [%clk 0:08:53.4] } { [%eval 6.34,16] } ( 10... Nc6 11. Nxc6+ bxc6 12. Bf5
+{ Il Nero poteva evitare di cedere la torre. Al Bianco rimangono i due pedoni di vantaggio. } ) (
+10... Nbd7 { Linea di Stockfish 19. } 11. Nxd7 ) 11. Nxg6
+{ [%clk 0:08:22.5] } { Hai ottenuto una torre per un alfiere e sei avanti anche di due pedoni. } { [%eval 6.83,15] }
+11... Bc5 { [%clk 0:08:46.3] } { [%eval 7.59,15] } ( 11... Bb4 { Linea di Stockfish 19. } 12. f3 a5
+13. h4 Ra6 ) 12. Be3
+{ [%clk 0:08:17.4] } { Sviluppi l'alfiere, attacchi l'alfiere c5 e prepari l'arrocco lungo. Dopo la sua ritirata controllerai b6. } { [%eval 6.77,15] }
+( 12. h4 { Linea di Stockfish 19. } 12... gxh4 13. Bxh6 Ng4 14. Bg5+ ) 12... Bd6
+{ [%clk 0:08:43.1] } { Fermati qui. Quale pedone può attaccare due pezzi insieme? } { [%eval 8.20,15] }
+( 12... Bxe3 { Linea di Stockfish 19. } 13. fxe3 Be6 14. O-O-O+ Nbd7 ) 13. Nd5
+{ [%clk 0:08:09.6] } { Il cavallo in d5 può essere cambiato subito. Confronta la variante 13.e5. } { [%eval 3.96,14] }
+( 13. e5 { Il pedone attacca l'alfiere d6 e il cavallo f6. Ecco due possibili risposte. } 13... Bf5
+( 13... Bxe5 14. Nxe5
+{ Se l'alfiere prende il pedone, il cavallo g6 riprende e guadagni un pezzo per un pedone. } ) 14.
+O-O-O Bxg6 15. exd6 cxd6 16. Rxd6+
+{ Il Nero contrattacca sul cavallo g6. Con l'arrocco lungo la torre entra in gioco e poi riprende in d6 con scacco. }
+) 13... c6 { [%clk 0:08:37.9] } { [%eval 9.57,15] } ( 13... Nxd5 14. exd5 Bf5
+{ Ora il tuo cavallo g6 è sotto attacco e ha poco spazio. Il Bianco è ancora in vantaggio. } ) 14.
+Nxf6
+{ [%clk 0:08:06.5] } { Il Nero ha perso la possibilità di cambiare i cavalli in d5. Ora guadagni un pezzo. } { [%eval 9.84,14] }
+14... Be7 { [%clk 0:08:29.4] } { [%eval 10.25,15] } ( 14... Bb4+ { Linea di Stockfish 19. } 15. c3
+Na6 16. Rd1+ Kc7 ) 15. O-O-O+
+{ [%clk 0:08:04.7] } { L'arrocco lungo porta la torre sulla colonna aperta con scacco. } { [%eval 9.80,15] }
+15... Kc7
+{ [%clk 0:08:23.1] } { Il Nero poteva ancora interporre un pezzo in d7. Ora trova il matto in una. } { [%eval #1,245] }
+( 15... Nd7 { Il Bianco è in netto vantaggio, ma il Nero evita il matto immediato. } ) 16. Ne8#
+{ [%clk 0:08:02.9] } { Il cavallo da f6 dà matto. La torre d1 chiude d6, d7 e d8. L'alfiere e3 copre b6 e i pezzi neri occupano b7, b8, c6 e c8. } { [%eval #0] }
+1-0
