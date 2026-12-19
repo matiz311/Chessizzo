@@ -1,0 +1,145 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.19"]
+[Round "-"]
+[White "moojin1124"]
+[Black "matteocannizzo"]
+[Result "1-0"]
+[ECO "B00"]
+[ECOUrl "https://www.chess.com/openings/Nimzowitsch-Defense-Declined-2...Nf6"]
+[UTCDate "2026.12.19"]
+[UTCTime "14:38:17"]
+[WhiteElo "361"]
+[BlackElo "333"]
+[TimeControl "600"]
+[Termination "moojin1124 won by checkmate"]
+[EndDate "2026.12.19"]
+[EndTime "14:46:47"]
+[Link "https://www.chess.com/game/live/d407d310-fbb9-11f1-bded-97172e01000f"]
+[Annotator "Stockfish 19 WASM / 35000 nodi per posizione"]
+[Review "Commento didattico"]
+[Focus "22"]
+[Theme "Lo scacco che costa la donna"]
+
+{ [%eval 0.26,13] } { Hai vinto la donna avversaria. La priorità ora è conservare la tua e portare il re al sicuro. }
+1. e4 { [%clk 0:09:59.9] } { [%eval 0.35,13] } 1... Nf6 { [%clk 0:09:59.3] } { [%eval 0.64,14] } (
+1... c5 { Linea di Stockfish 19. } 2. Nf3 ) 2. Nf3 { [%clk 0:09:59] } { [%eval -0.73,14] } ( 2. e5
+{ Linea di Stockfish 19. } 2... Nd5 3. c4 Nb6 4. d4 ) 2... Nc6
+{ [%clk 0:09:56.4] } { [%eval 1.18,14] } ( 2... Nxe4 { Linea di Stockfish 19. } 3. d4 d5 4. c4 e6 )
+3. Nc3 { [%clk 0:09:54.3] } { [%eval 0.17,16] } ( 3. e5 { Linea di Stockfish 19. } 3... Ng8 ) 3...
+d5 { [%clk 0:09:55.3] } { [%eval 0.34,15] } ( 3... e5 { Linea di Stockfish 19. } 4. d4 exd4 5. Nxd4
+Bb4 ) 4. exd5 { [%clk 0:09:52.8] } { [%eval 0.40,14] } 4... Nxd5
+{ [%clk 0:09:35] } { [%eval 0.37,14] } 5. Nb5 { [%clk 0:09:48.2] } { [%eval -0.88,14] } ( 5. d4
+{ Linea di Stockfish 19. } 5... Bf5 ) 5... Bg4 { [%clk 0:09:25.5] } { [%eval -0.61,12] } ( 5... e5
+{ Linea di Stockfish 19. } 6. Nc3 Bg4 7. h3 Bh5 ) 6. d4 { [%clk 0:09:45.3] } { [%eval -1.16,13] } (
+6. Bc4 { Linea di Stockfish 19. } 6... e6 ) 6... e5 { [%clk 0:09:11.1] } { [%eval -0.16,11] } (
+6... a6 { Linea di Stockfish 19. } 7. Nc3 ) 7. dxe5 { [%clk 0:09:43.7] } { [%eval -0.11,11] } 7...
+Nxe5 { [%clk 0:09:02.5] } { [%eval 1.86,15] } ( 7... Ndb4 { Linea di Stockfish 19. } 8. Be2 ) 8.
+Nxe5 { [%clk 0:09:39.4] } { [%eval -6.95,15] } ( 8. Qxd5 { Linea di Stockfish 19. } 8... Qxd5 )
+8... Bxd1
+{ [%clk 0:09:00.8] } { [%eval -6.13,15] } { L’alfiere da g4 arriva fino a d1. Hai visto la diagonale liberata dal cavallo f3. Ora controlla le torri avversarie prima di dare scacco. }
+9. Bf4 { [%clk 0:09:27.8] } { [%eval -8.63,15] } ( 9. Bc4 { Linea di Stockfish 19. } 9... Bb4+ 10.
+c3 O-O 11. O-O ) 9... Nxf4 { [%clk 0:08:50.9] } { [%eval -7.34,15] } ( 9... Bxc2
+{ Linea di Stockfish 19. } 10. a3 Bb4+ 11. axb4 Nxf4 ) 10. Bc4
+{ [%clk 0:09:21.9] } { [%eval -8.67,15] } ( 10. Rxd1 { Linea di Stockfish 19. } 10... Bb4+ 11. c3
+Qe7 12. Nxc7+ ) 10... Bxc2 { [%clk 0:08:38.6] } { [%eval -7.80,14] } ( 10... Bb4+
+{ Linea di Stockfish 19. } 11. c3 Bh5 12. Kf1 O-O ) 11. Nxf7
+{ [%clk 0:09:18.7] } { [%eval -9.51,17] } { Il cavallo in f7 attacca la tua donna d8 e la torre h8. Prima di spostare la donna valuta gli scacchi che impegnano il re. }
+( 11. O-O { Linea di Stockfish 19. } 11... Bc5 12. Nxf7 Qf6 13. Rad1 ) 11... Qd1+
+{ [%clk 0:08:36.4] } { [%eval -0.97,13] } { Hai usato 2,2 secondi. Dopo …Dd1+ la torre a1 ha la prima traversa libera fino a d1. Con …Ab4+ dai scacco tenendo la donna sulla scacchiera. }
+( 11... Bb4+ { Linea di Stockfish 19. } 12. Kf1 Qd2 ( 12... Bd3+ 13. Kg1 Qf6
+{ Hai dato due scacchi con gli alfieri e ora la donna esce dalla minaccia del cavallo. } ) 13.
+Nxc7+ Ke7 ) 12. Rxd1 { [%clk 0:09:11.9] } { [%eval -0.80,11] } 12... Nxg2+
+{ [%clk 0:08:28.8] } { [%eval 3.26,15] } ( 12... Bb4+ { Linea di Stockfish 19. } 13. Rd2 ) 13. Kf1
+{ [%clk 0:09:05.4] } { [%eval 3.20,14] } 13... Bd3+
+{ [%clk 0:08:26.6] } { [%eval 8.56,15] } { Hai ancora una ripresa. L’alfiere c2 può catturare la torre d1. In d3 lo consegni alla stessa torre con scacco solo momentaneo. }
+( 13... Bxd1 { Linea di Stockfish 19. } 14. Kxg2 Bh5 15. Re1+ Kd7 ) 14. Rxd3
+{ [%clk 0:09:03] } { [%eval 9.34,15] } 14... Nf4 { [%clk 0:08:09.8] } { [%eval 8.96,15] } 15. Re3+
+{ [%clk 0:08:59.7] } { [%eval 7.69,15] } ( 15. Nxc7+ { Linea di Stockfish 19. } 15... Ke7 16. Re3+
+Kf6 17. Rf3 ) 15... Kd7 { [%clk 0:08:04.1] } { [%eval 7.57,15] } 16. Nxh8
+{ [%clk 0:08:55.4] } { [%eval 7.64,15] } 16... Bc5 { [%clk 0:08:00.1] } { [%eval 7.96,15] } ( 16...
+a6 { Linea di Stockfish 19. } 17. Nc3 Bc5 18. Re1 b5 ) 17. Be6+
+{ [%clk 0:08:39] } { [%eval 6.27,16] } ( 17. Re4 { Linea di Stockfish 19. } 17... a6 18. Nc3 Rxh8
+19. Rg1 ) 17... Kc6 { [%clk 0:07:53.6] } { [%eval 6.20,15] } 18. Rb3
+{ [%clk 0:08:35.3] } { [%eval 5.98,15] } 18... Nxe6 { [%clk 0:07:47] } { [%eval 5.79,16] } ( 18...
+a6 { Linea di Stockfish 19. } 19. Na3 Nxe6 20. Nf7 Kd5 ) 19. Nf7
+{ [%clk 0:08:28.5] } { [%eval 6.40,15] } 19... Nd4 { [%clk 0:07:31.4] } { [%eval 7.85,15] } ( 19...
+a6 { Linea di Stockfish 19. } 20. Nc3 Bd4 21. Ne2 Kc5 ) 20. Nxd4+
+{ [%clk 0:08:26] } { [%eval 6.90,15] } ( 20. Ne5+ { Linea di Stockfish 19. } 20... Kd5 21. Nxc7+
+Kxe5 22. Re3+ ) 20... Bxd4 { [%clk 0:07:24.9] } { [%eval 6.69,15] } 21. Rg1
+{ [%clk 0:08:21.8] } { [%eval 6.16,15] } ( 21. Ng5 { Linea di Stockfish 19. } 21... b5 22. Kg2 Re8
+23. Rc1+ ) 21... Rf8 { [%clk 0:07:18] } { [%eval 6.47,15] } 22. Rg4
+{ [%clk 0:08:13.9] } { [%eval 6.85,15] } ( 22. Rf3 { Linea di Stockfish 19. } 22... Rc8 23. Ng5
+Bxb2 24. Rb3 ) 22... Bc5 { [%clk 0:07:09.9] } { [%eval 7.66,15] } ( 22... Kd5
+{ Linea di Stockfish 19. } 23. Ng5 Rxf2+ 24. Ke1 Rc2 ) 23. Rf4
+{ [%clk 0:08:01.1] } { [%eval 6.83,14] } ( 23. Ne5+ { Linea di Stockfish 19. } 23... Kd6 24. Nf3
+Bb4 25. Rxg7 ) 23... Bd6 { [%clk 0:06:57.4] } { [%eval 7.07,15] } ( 23... b6
+{ Linea di Stockfish 19. } 24. Rd3 Kb7 25. Rg3 g6 ) 24. Ne5+
+{ [%clk 0:07:58.2] } { [%eval 7.24,15] } 24... Kd5 { [%clk 0:06:55.9] } { [%eval 7.27,15] } 25.
+Rxf8 { [%clk 0:07:51.5] } { [%eval 6.92,15] } 25... Bxf8 { [%clk 0:06:52] } { [%eval 6.94,15] } 26.
+Nf3 { [%clk 0:07:51.4] } { [%eval 7.09,14] } 26... Bc5 { [%clk 0:06:48.9] } { [%eval 6.95,14] } (
+26... Ke6 { Linea di Stockfish 19. } 27. Rxb7 c6 28. Ke2 a6 ) 27. Rd3+
+{ [%clk 0:07:46] } { [%eval 6.91,14] } ( 27. Ke2 { Linea di Stockfish 19. } 27... Ke6 28. Nd2 b6
+29. Rc3 ) 27... Kc4 { [%clk 0:06:47.3] } { [%eval 7.01,14] } ( 27... Ke4 { Linea di Stockfish 19. }
+28. Ne1 Bb4 29. Rd1 Bd6 ) 28. Ne5+ { [%clk 0:07:31.3] } { [%eval 7.07,15] } ( 28. Ne1
+{ Linea di Stockfish 19. } 28... Bd6 29. b3+ Kb5 30. b4 ) 28... Kb4
+{ [%clk 0:06:43.1] } { [%eval 6.95,14] } ( 28... Kb5 { Linea di Stockfish 19. } 29. Ke2 c6 30. Kd1
+Bd6 ) 29. a3+ { [%clk 0:07:23.8] } { [%eval 6.86,15] } ( 29. h4 { Linea di Stockfish 19. } 29...
+Ka4 30. Nf3 Bd6 31. Ke2 ) 29... Kb5 { [%clk 0:06:38.9] } { [%eval 6.78,13] } ( 29... Ka4
+{ Linea di Stockfish 19. } 30. Nf3 Bd6 31. Ke2 b5 ) 30. b4 { [%clk 0:07:15.5] } { [%eval 6.19,14] }
+( 30. Rd5 { Linea di Stockfish 19. } 30... c6 31. Rd3 a6 32. f4 ) 30... Bb6
+{ [%clk 0:06:29.6] } { [%eval 6.31,14] } ( 30... Bd6 { Linea di Stockfish 19. } 31. Rd5+ Ka4 32.
+Ra5+ Kb3 ) 31. Rd7 { [%clk 0:07:02.1] } { [%eval 6.29,15] } ( 31. Nd7 { Linea di Stockfish 19. }
+31... Kc4 32. Ke2 Bd4 33. Rh3 ) 31... Ka4 { [%clk 0:06:20] } { [%eval 6.53,15] } ( 31... a6
+{ Linea di Stockfish 19. } 32. Rd2 c5 33. bxc5 Bc7 ) 32. Nc4
+{ [%clk 0:06:56.1] } { [%eval 6.76,15] } ( 32. Rd3 { Linea di Stockfish 19. } 32... Kb5 33. Ke2 g5
+34. Nd7 ) 32... Kb3 { [%clk 0:06:17.2] } { [%eval 6.69,15] } ( 32... Kb5 { Linea di Stockfish 19. }
+33. Nxb6 cxb6 34. a4+ Kxa4 ) 33. Nxb6 { [%clk 0:06:53.2] } { [%eval 6.63,15] } 33... axb6
+{ [%clk 0:06:15.4] } { [%eval 6.61,14] } ( 33... cxb6 { Linea di Stockfish 19. } 34. Rxg7 Kxa3 35.
+Rxb7 Kxb4 ) 34. Rxg7 { [%clk 0:06:52.1] } { [%eval 6.55,14] } ( 34. Rxc7 { Linea di Stockfish 19. }
+34... Kxa3 35. Ke2 g5 36. Rxb7 ) 34... Kxa3 { [%clk 0:06:12.5] } { [%eval 6.67,14] } 35. Rxc7
+{ [%clk 0:06:51.4] } { [%eval 6.61,14] } ( 35. Ke2 { Linea di Stockfish 19. } 35... Kxb4 36. Rxc7
+Kb5 37. Rc1 ) 35... Kxb4 { [%clk 0:06:11.7] } { [%eval 6.45,14] } 36. Rxh7
+{ [%clk 0:06:50.6] } { [%eval 6.49,14] } 36... Kc5 { [%clk 0:06:10.7] } { [%eval 6.72,15] } ( 36...
+b5 { Linea di Stockfish 19. } 37. Rc7 b6 38. h4 Ka3 ) 37. Rxb7
+{ [%clk 0:06:49.7] } { [%eval 6.68,14] } 37... b5 { [%clk 0:06:10.1] } { [%eval 6.73,14] } ( 37...
+Kc6 { Linea di Stockfish 19. } 38. Rg7 b5 39. Rg6+ Kc7 ) 38. Rxb5+
+{ [%clk 0:06:44.9] } { [%eval 7.67,13] } ( 38. Ke2 { Linea di Stockfish 19. } 38... Kc4 39. Kf3 Kc5
+40. Rb8 ) 38... Kxb5 { [%clk 0:06:09.2] } { [%eval 6.45,13] } ( 38... Kc4
+{ Linea di Stockfish 19. } 39. Rf5 Kd3 40. Ra5 Kd2 ) 39. Kg2
+{ [%clk 0:06:44.3] } { [%eval 5.08,16] } ( 39. h4 { Linea di Stockfish 19. } 39... Kc6 40. h5 Kd6
+41. h6 ) 39... Kc4 { [%clk 0:06:08.6] } { [%eval 5.09,16] } ( 39... Kc6 { Linea di Stockfish 19. }
+40. h4 Kd7 41. Kg3 Ke7 ) 40. h4 { [%clk 0:06:44.2] } { [%eval 5.02,16] } ( 40. Kf3
+{ Linea di Stockfish 19. } 40... Kd5 41. h4 Ke5 42. Kg4 ) 40... Kd4
+{ [%clk 0:06:08.1] } { [%eval 4.97,15] } 41. Kg3 { [%clk 0:06:44.1] } { [%eval 4.95,16] } ( 41. Kh3
+{ Linea di Stockfish 19. } 41... Ke5 42. Kg4 Kf6 43. f3 ) 41... Ke5
+{ [%clk 0:06:07.6] } { [%eval 4.97,15] } 42. Kg4 { [%clk 0:06:43.3] } { [%eval 4.94,15] } 42... Kf6
+{ [%clk 0:06:06.9] } { [%eval 5.03,17] } 43. h5 { [%clk 0:06:40.8] } { [%eval 6.67,15] } ( 43. f4
+{ Linea di Stockfish 19. } 43... Kg6 44. f5+ Kf6 45. h5 ) 43... Kg7
+{ [%clk 0:06:05.1] } { [%eval 5.97,14] } 44. Kg5 { [%clk 0:06:40.1] } { [%eval 5.28,16] } ( 44. f3
+{ Linea di Stockfish 19. } 44... Kh8 ) 44... Kh7 { [%clk 0:06:03.2] } { [%eval 12.33,14] } ( 44...
+Kf7 { Linea di Stockfish 19. } 45. Kh6 Kf6 46. Kh7 Kf7 ) 45. f4
+{ [%clk 0:06:38.2] } { [%eval 13.94,14] } 45... Kg7 { [%clk 0:06:00.5] } { [%eval 13.52,15] } 46.
+h6+ { [%clk 0:06:36.6] } { [%eval 13.36,15] } ( 46. f5 { Linea di Stockfish 19. } 46... Kf7 47. f6
+Ke6 48. Kg6 ) 46... Kh7 { [%clk 0:05:59.3] } { [%eval 14.13,15] } ( 46... Kf7
+{ Linea di Stockfish 19. } 47. f5 Ke7 48. h7 Kd7 ) 47. f5 { [%clk 0:06:34.3] } { [%eval 14.59,12] }
+47... Kg8 { [%clk 0:05:56.8] } { [%eval 15.53,14] } ( 47... Kh8 { Linea di Stockfish 19. } 48. Kh5
+Kg8 49. Kg6 Kf8 ) 48. Kg6 { [%clk 0:06:32.8] } { [%eval 14.63,15] } ( 48. f6
+{ Linea di Stockfish 19. } 48... Kf7 49. h7 Ke6 50. h8=Q ) 48... Kf8
+{ [%clk 0:05:54.2] } { [%eval 15.10,15] } 49. h7 { [%clk 0:06:30.9] } { [%eval 14.72,14] } 49...
+Ke7 { [%clk 0:05:51.6] } { [%eval 14.58,13] } 50. h8=Q { [%clk 0:06:29.4] } { [%eval 14.03,14] } (
+50. f6+ { Linea di Stockfish 19. } 50... Ke6 51. h8=Q Kd5 52. f7 ) 50... Kd6
+{ [%clk 0:05:49.4] } { [%eval 17.87,16] } ( 50... Kd7 { Linea di Stockfish 19. } 51. f6 Kc6 52. f7
+Kb5 ) 51. f6 { [%clk 0:06:26.2] } { [%eval 15.01,14] } 51... Ke5
+{ [%clk 0:05:48.2] } { [%eval 14.08,14] } ( 51... Kc6 { Linea di Stockfish 19. } 52. Qe8+ Kd5 53.
+f7 Kd4 ) 52. f7+ { [%clk 0:06:26.1] } { [%eval #5,16] } 52... Ke6
+{ [%clk 0:05:47.5] } { [%eval #3,46] } ( 52... Kf4 { Linea di Stockfish 19. } 53. f8=Q+ Kg3 54.
+Qc3+ Kg2 ) 53. f8=Q { [%clk 0:06:25.3] } { [%eval #3,39] } ( 53. Qd4 { Linea di Stockfish 19. }
+53... Ke7 54. f8=Q+ Kxf8 55. Qd8# ) 53... Kd5 { [%clk 0:05:45.3] } { [%eval #3,39] } 54. Qd8+
+{ [%clk 0:06:24.2] } { [%eval #3,39] } ( 54. Qb4 { Linea di Stockfish 19. } 54... Kc6 55. Qe8+ Kc7
+56. Qbb8# ) 54... Ke4 { [%clk 0:05:44.4] } { [%eval #2,245] } ( 54... Kc4
+{ Linea di Stockfish 19. } 55. Qhd4+ Kb3 56. Q8b6+ Kc2 ) 55. Qe7+
+{ [%clk 0:06:20.9] } { [%eval #3,30] } ( 55. Qh3 { Linea di Stockfish 19. } 55... Ke5 56. Qf5# )
+55... Kf4 { [%clk 0:05:43.6] } { [%eval #2,245] } ( 55... Kd3 { Linea di Stockfish 19. } 56. Qb2
+Kc4 57. Qbb4+ Kd5 ) 56. Qhh4+ { [%clk 0:06:19.1] } { [%eval #1,245] } 56... Kf3
+{ [%clk 0:05:41.6] } { [%eval #1,245] } 57. Qee4# { [%clk 0:06:14.8] } { [%eval #0] } 1-0

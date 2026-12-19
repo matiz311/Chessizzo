@@ -8,7 +8,7 @@ La [pubblicazione su GitHub Pages](https://github.com/matiz311/Chessizzo/actions
 
 ## [Van Geet · 1.Cc3](https://matiz311.github.io/Chessizzo/#van-geet/1)
 
-Dodici posizioni guidate per allenare il controllo del centro, la ripresa dei pedoni e lo sviluppo. Ogni domanda cerca una mossa con uno scopo preciso. Le continuazioni mostrate sono esempi, non risposte obbligate. Il capitolo raccoglie automaticamente le partite di Matteo col Bianco che iniziano con 1.Cc3, anche quando il PGN indica una trasposizione. Il collegamento alla lezione compare quando la sequenza delle mosse coincide con quella dell’esercizio.
+Sedici posizioni guidate per allenare il controllo del centro, la ripresa dei pedoni e lo sviluppo. Ogni domanda cerca una mossa con uno scopo preciso. Le continuazioni mostrate sono esempi, non risposte obbligate. Il capitolo raccoglie automaticamente le partite di Matteo col Bianco che iniziano con 1.Cc3, anche quando il PGN indica una trasposizione. Il collegamento alla lezione compare quando la sequenza delle mosse coincide con quella dell’esercizio.
 
 Lezioni e riscontri sono in `web/van-geet.json`. Le linee vengono validate con python-chess e chess.js. Riferimenti per l’apertura e le risposte pratiche del Nero su [Lichess](https://lichess.org/opening/Van_Geet_Opening/Nc3) e [Chess.com](https://www.chess.com/openings/Van-Geet-Opening-1...d5).
 
@@ -19,6 +19,21 @@ Lezioni e riscontri sono in `web/van-geet.json`. Le linee vengono validate con p
 3. **Posizione chiave** mostra la scacchiera prima della decisione di Matteo. Apri **Varianti** per esplorare le alternative, incluse quelle annidate. La freccia avanti continua la linea scelta. **Torna in partita** recupera la giocata originale.
 4. Tocca un pezzo e poi la destinazione per provare una mossa legale. Le prove libere restano sul dispositivo fino al ritorno alla linea salvata. Solo la linea della partita ha tempi e valutazioni registrati.
 5. Il PGN esportato usa i simboli internazionali. La scacchiera mostra la notazione italiana.
+
+## Analisi mossa per mossa
+
+Ogni mossa giocata, anche dell’avversario, ha un commento. Le note didattiche dei PGN hanno precedenza sulle descrizioni ricavate dalla posizione. Il confronto parte dalla posizione precedente alla mossa. Tocca una delle quattro schede per seguire le frecce e riprodurre le linee. Le prove libere non richiedono un motore e non ricevono un voto.
+
+- **Migliore** mostra la prima linea di [Stockfish](https://github.com/official-stockfish/Stockfish) e permette di confrontare fino a quattro candidate con una ricerca MultiPV da 70.000 nodi totali per posizione. Il grafico usa i valori del PGN a 35.000 nodi.
+- **Più complessa** assegna due punti per ogni mossa tattica nelle prime sei semimosse e un punto per ogni risposta entro mezzo pedone dalla prima. Servono due mosse tattiche o una con più difese vicine.
+- **Più insidiosa** confronta la prima e la seconda risposta, cercando lo scarto più alto a partire da 0,75 pedoni o un cambio di esito di matto. Per ogni candidata esamina fino a tre risposte con 10.000 nodi totali.
+- **Prova matematica** verifica con [python-chess](https://python-chess.readthedocs.io/en/latest/core.html) e chess.js se la prima scelta dà matto in una o in due contro tutte le difese, oppure è l’unica mossa legale. Una mossa obbligata può anche perdere.
+
+Complessità e insidiosità sono stime tra le candidate entro un pedone dalla prima con lo stesso esito di matto previsto. Una mossa può ricoprire più ruoli. Le soglie dei giudizi sono consultabili in **Criteri analisi**. Le analisi sono indipendenti dai giudizi di Chess.com.
+
+### Allenamento del 19 dicembre
+
+Riparti da [hectoox](https://matiz311.github.io/Chessizzo/#van-geet/13), [Ai-de-n](https://matiz311.github.io/Chessizzo/#van-geet/14) e [MercedesMelb](https://matiz311.github.io/Chessizzo/#van-geet/15). L’ultimo esercizio riguarda la [difesa di f2](https://matiz311.github.io/Chessizzo/#van-geet/16). Per le note di questa sessione sono state ricontrollate 14 posizioni con due linee e 450.000 nodi. La classifica a profondità diversa può cambiare.
 
 ## Progressi
 
@@ -43,10 +58,12 @@ Python 3.12 e Node.js 22. Dalla radice del progetto eseguire
 python -m pip install -r requirements.txt
 npm install --ignore-scripts --no-save --no-audit --no-fund stockfish@19.0.2
 python tools/sync.py
+python tools/review.py
 python tools/build.py
+node tools/check.cjs
 ```
 
-Per ricostruire la pagina dai soli PGN basta eseguire il comando di build con la dipendenza Python installata. La build valida tutte le mosse delle varianti e della linea principale. Per verificare tutti i mesi da dicembre 2026 usare `python tools/sync.py --all`. In caso di correzioni modificare i file in partite e rigenerare la pagina. La sincronizzazione non sovrascrive le annotazioni.
+Per ricostruire la pagina dai PGN e dalla cache in `analisi/` basta eseguire il comando di build con la dipendenza Python installata. La build valida tutte le mosse delle varianti e della linea principale. Per verificare tutti i mesi da dicembre 2026 usare `python tools/sync.py --all`. Dopo una modifica alle mosse eseguire di nuovo il confronto e la build. La sincronizzazione non sovrascrive le annotazioni.
 
 ## Componenti
 

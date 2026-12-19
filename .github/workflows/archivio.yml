@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/**', 'web/**', 'partite/**', '.github/workflows/archivio.yml', 'requirements.txt']
+    paths: ['tools/**', 'web/**', 'partite/**', 'analisi/**', '.github/workflows/archivio.yml', 'requirements.txt']
 permissions:
   contents: write
 concurrency:
@@ -24,17 +24,16 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install -r requirements.txt
-      - name: Controlla la scacchiera e le varianti
-        run: python tools/build.py
       - name: Importa e analizza le nuove partite pubbliche
         run: |
           npm install --ignore-scripts --no-save --no-audit --no-fund stockfish@19.0.2
           python tools/sync.py
+          python tools/review.py
           python tools/build.py
           node tools/check.cjs
       - name: Salva i dati aggiornati
         run: |
-          git add -- partite index.html ARCHIVIO.md
+          git add -- partite analisi index.html ARCHIVIO.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

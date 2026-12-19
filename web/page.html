@@ -23,7 +23,8 @@
 <div id="play">
 <button id="open" class="mobile row"></button>
 <div class="player" id="top"></div>
-<div id="board" aria-label="Scacchiera interattiva"></div>
+<div id="stage"><div id="gauge" role="img"><div></div></div>
+<div id="board" aria-label="Scacchiera interattiva"></div></div>
 <div class="player" id="bottom"></div>
 <div id="controls" class="card">
 <button id="first" title="Inizio" aria-label="Inizio">|‹</button><button id="prev" title="Indietro" aria-label="Indietro">‹</button>
@@ -40,11 +41,11 @@
 <div class="row caption"><span>Valutazione · Bianco</span><strong id="value"></strong></div>
 <div id="evaluation" title="Scegli una posizione sul grafico"></div>
 </div>
-<div id="study"><div class="row"><b id="label"></b><button id="focus">Posizione chiave →</button></div><p id="comment"></p>
+<div id="study"><div class="row"><b id="label"></b><button id="focus">Posizione chiave →</button></div><p id="comment" aria-live="polite"></p><div id="coach"></div>
 <div id="branches"></div></div>
 <div class="tabs"><button class="selected" id="lineTab">Mosse</button><button id="branchTab">Varianti</button><button id="noteTab">Note</button></div>
 <div id="lines"></div>
-<div class="row foot"><button id="save">↓ PGN commentato</button><a id="source" target="_blank" rel="noopener">Chess.com ↗︎</a></div>
+<div class="row foot"><button id="info">Criteri analisi</button><button id="save">↓ PGN commentato</button><a id="source" target="_blank" rel="noopener">Chess.com ↗︎</a></div>
 </section>
 </section>
 <section id="vg" hidden>
@@ -70,6 +71,16 @@
 <div id="reports"></div></section>
 <footer>Chessizzo &nbsp; / &nbsp; Orari di Roma · Stockfish 19 · Pezzi di Cburnett (CC BY-SA 3.0) · chess.js</footer>
 </main>
+<dialog id="criteria">
+<form method="dialog" class="row"><h2>Come leggere le mosse</h2><button aria-label="Chiudi">✕</button></form>
+<p>Ogni confronto parte dalla posizione <b>prima</b> della mossa selezionata. Più ruoli possono indicare la stessa scelta. I valori positivi favoriscono il Bianco. M indica matto previsto.</p>
+<p><b>Migliore</b> · Prima scelta di Stockfish 19 fra un massimo di quattro linee, con 70.000 nodi totali. La barra e il grafico usano il PGN a 35.000 nodi. Le due stime possono differire.</p>
+<p><b>Più complessa</b> · Nelle prime sei semimosse contiamo due punti per ogni mossa con scacco, cattura o promozione e uno per ogni risposta entro mezzo pedone dalla prima. Servono due mosse tattiche o una con più difese vicine.</p>
+<p><b>Più insidiosa</b> · Dove la seconda risposta costa di più rispetto alla prima, con almeno 0,75 pedoni di differenza o un cambio di esito di matto. Confrontiamo fino a tre risposte con 10.000 nodi totali.</p>
+<p>Queste due categorie sono stime fra le mosse entro un pedone dalla migliore, mantenendo lo stesso esito di matto previsto. A parità scegliamo la prima in classifica.</p>
+<p><b>Prova matematica</b> · Per la prima scelta verifichiamo il matto immediato, il matto in due contro ogni difesa o l’unica mossa legale. Quest’ultima può anche perdere. Un punteggio alto da solo non dimostra la vittoria.</p>
+<p><b>Giudizio</b> · Confronto con la prima scelta, usando il PGN se la giocata è fuori dalle quattro linee. Da 0,60 pedoni persi segnaliamo imprecisione, da 1,50 errore, da 3 errore grave. Anche perdere un matto previsto o concederne uno conta come errore grave. Il matto in una mancato ha una voce dedicata.</p>
+</dialog>
 <dialog id="promotion"><h2>Promuovi a</h2><div class="row"><button value="q">Donna</button><button value="r">Torre</button><button value="b">Alfiere</button><button value="n">Cavallo</button></div></dialog>
 <script>@@ENGINE@@</script>
 <script id="data" type="text/plain">@@DATA@@</script>

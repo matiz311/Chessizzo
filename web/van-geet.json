@@ -1,96 +1,160 @@
 [
   {
-    "title":"Due cavalli, due compiti",
-    "start":"Nc3 e5",
-    "question":"Quale mossa sviluppa il secondo cavallo e attacca il pedone appena avanzato?",
-    "line":"Nf3 Nc6 d4",
-    "why":"Il cavallo c3 copre e4 e d5. Il secondo cavallo attacca e5 e sostiene d4. Se il Nero difende e5 con …Cc6, puoi aumentare la pressione con d4.",
-    "other":{"e4":"È giocabile. Per questo esercizio cerchiamo di costringere il Nero a decidere subito come difendere e5."}
+    "title": "Due cavalli, due compiti",
+    "start": "Nc3 e5",
+    "question": "Quale mossa sviluppa il secondo cavallo e attacca il pedone appena avanzato?",
+    "line": "Nf3 Nc6 d4",
+    "why": "Il cavallo c3 copre e4 e d5. Il secondo cavallo attacca e5 e sostiene d4. Se il Nero difende e5 con …Cc6, puoi aumentare la pressione con d4.",
+    "other": {
+      "e4": "È giocabile. Per questo esercizio cerchiamo di costringere il Nero a decidere subito come difendere e5."
+    }
   },
   {
-    "title":"Aprire il centro",
-    "start":"Nc3 e5 Nf3 Nc6",
-    "question":"Come attacchi e5 una seconda volta e liberi l’alfiere c1 con la stessa mossa?",
-    "line":"d4 exd4 Nxd4 Nf6",
-    "why":"Spingi d4 sostenuto dal cavallo f3. Se il Nero prende, quel cavallo riprende in d4. Quello in c3 rimane disponibile per sostenere e4.",
-    "other":{"e4":"È un buon ingresso nei Quattro Cavalli. Qui vogliamo aprire la diagonale dell’altro alfiere, quello in c1."}
+    "title": "Aprire il centro",
+    "start": "Nc3 e5 Nf3 Nc6",
+    "question": "Come attacchi e5 una seconda volta e liberi l’alfiere c1 con la stessa mossa?",
+    "line": "d4 exd4 Nxd4 Nf6",
+    "why": "Spingi d4 sostenuto dal cavallo f3. Se il Nero prende, quel cavallo riprende in d4. Quello in c3 rimane disponibile per sostenere e4.",
+    "other": {
+      "e4": "È un buon ingresso nei Quattro Cavalli. Qui vogliamo aprire la diagonale dell’altro alfiere, quello in c1."
+    }
   },
   {
-    "title":"Contare prima di spingere",
-    "start":"Nc3 e5 Nf3 Nc6 d4 d5",
-    "question":"Contro RAVEA3 hai spinto e4. Trova invece un cambio in e5 che inizi con un cavallo e faccia guadagnare un pedone se il Nero riprende subito.",
-    "line":"Nxe5 Nxe5 dxe5",
-    "why":"Il Nero ha difeso e5 una volta sola. Tu lo attacchi con Cf3 e d4. Dopo le due riprese i cavalli si sono scambiati e hai guadagnato il pedone e5.",
-    "other":{"dxe5":"Anche questa cattura è forte. Dopo …Ab4 il Nero inchioda il cavallo c3. Prova invece a cambiare subito i cavalli.","e4":"Dopo …dxe4 il Nero può restare in equilibrio. Conta prima quanti pezzi puntano e5."}
+    "title": "Contare prima di spingere",
+    "start": "Nc3 e5 Nf3 Nc6 d4 d5",
+    "question": "Contro RAVEA3 hai spinto e4. Trova invece un cambio in e5 che inizi con un cavallo e faccia guadagnare un pedone se il Nero riprende subito.",
+    "line": "Nxe5 Nxe5 dxe5",
+    "why": "Il Nero ha difeso e5 una volta sola. Tu lo attacchi con Cf3 e d4. Dopo le due riprese i cavalli si sono scambiati e hai guadagnato il pedone e5.",
+    "other": {
+      "dxe5": "Anche questa cattura è forte. Dopo …Ab4 il Nero inchioda il cavallo c3. Prova invece a cambiare subito i cavalli.",
+      "e4": "Dopo …dxe4 il Nero può restare in equilibrio. Conta prima quanti pezzi puntano e5."
+    }
   },
   {
-    "title":"Il Nero difende con un pedone",
-    "start":"Nc3 e5 Nf3 d6 e4 Nf6 Bc4 h6",
-    "question":"Contro innests il Nero ha appena giocato …h6. Come sfrutti il tempo disponibile per affiancare un pedone a e4?",
-    "line":"d4 g5 dxe5 dxe5 Qxd8+ Kxd8",
-    "why":"…d6 sostiene e5 ma il cavallo c3 protegge già e4. Con d4 apri il centro. Se arriva …g5 come in partita, dxe5 attacca il cavallo f6. Dopo la ripresa la colonna d è libera.",
-    "other":{"d3":"Il pedone e4 è già difeso. Confronta la pressione su e5 dopo una spinta di due case."}
+    "title": "Il Nero difende con un pedone",
+    "start": "Nc3 e5 Nf3 d6 e4 Nf6 Bc4 h6",
+    "question": "Contro innests il Nero ha appena giocato …h6. Come sfrutti il tempo disponibile per affiancare un pedone a e4?",
+    "line": "d4 g5 dxe5 dxe5 Qxd8+ Kxd8",
+    "why": "…d6 sostiene e5 ma il cavallo c3 protegge già e4. Con d4 apri il centro. Se arriva …g5 come in partita, dxe5 attacca il cavallo f6. Dopo la ripresa la colonna d è libera.",
+    "other": {
+      "d3": "Il pedone e4 è già difeso. Confronta la pressione su e5 dopo una spinta di due case."
+    }
   },
   {
-    "title":"Prendere spazio",
-    "start":"Nc3 d6 e4 e6",
-    "question":"Contro Alessius9 il Nero ha mosso due pedoni di un passo. Come prendi il centro e liberi anche l’alfiere c1?",
-    "line":"d4 Nf6 Nf3 Be7 Bd3",
-    "why":"Con d4 controlli e5. Se arriva …Cf6 il cavallo c3 difende già e4. Cf3 sostiene d4 e Ad3 libera f1 per l’arrocco corto.",
-    "other":{"d3":"È la tua scelta in partita. Difendi ancora e4, ma permetti al Nero di giocare …d5 senza avere un tuo pedone in d4."}
+    "title": "Prendere spazio",
+    "start": "Nc3 d6 e4 e6",
+    "question": "Contro Alessius9 il Nero ha mosso due pedoni di un passo. Come prendi il centro e liberi anche l’alfiere c1?",
+    "line": "d4 Nf6 Nf3 Be7 Bd3",
+    "why": "Con d4 controlli e5. Se arriva …Cf6 il cavallo c3 difende già e4. Cf3 sostiene d4 e Ad3 libera f1 per l’arrocco corto.",
+    "other": {
+      "d3": "È la tua scelta in partita. Difendi ancora e4, ma permetti al Nero di giocare …d5 senza avere un tuo pedone in d4."
+    }
   },
   {
-    "title":"Rimediare dopo f3",
-    "start":"Nc3 d6 e4 e6 d3 d5 f3 dxe4",
-    "question":"Il Nero ha preso in e4. Come recuperi il pedone liberando la casa naturale del cavallo g1 e tenendo le donne?",
-    "line":"fxe4 c5 Nf3 Nc6",
-    "why":"Riprendi con il pedone f3 e poi sviluppa il cavallo. In partita f4 ha permesso al Nero di prendere anche d3. Prima di attaccare, conta il materiale.",
-    "other":{"dxe4":"È una buona ripresa. Dopo …Dxd1+ Cxd1 però le donne escono. Quale altro pedone può prendere?","f4":"Con …exd3 il Nero cattura un secondo pedone. Usa il pedone f per riprendere subito."}
+    "title": "Rimediare dopo f3",
+    "start": "Nc3 d6 e4 e6 d3 d5 f3 dxe4",
+    "question": "Il Nero ha preso in e4. Come recuperi il pedone liberando la casa naturale del cavallo g1 e tenendo le donne?",
+    "line": "fxe4 c5 Nf3 Nc6",
+    "why": "Riprendi con il pedone f3 e poi sviluppa il cavallo. In partita f4 ha permesso al Nero di prendere anche d3. Prima di attaccare, conta il materiale.",
+    "other": {
+      "dxe4": "È una buona ripresa. Dopo …Dxd1+ Cxd1 però le donne escono. Quale altro pedone può prendere?",
+      "f4": "Con …exd3 il Nero cattura un secondo pedone. Usa il pedone f per riprendere subito."
+    }
   },
   {
-    "title":"Quale pezzo riprende?",
-    "start":"Nc3 d6 e4 e6 d3 d5 f3 dxe4 f4 exd3",
-    "question":"Quale ripresa sviluppa un pezzo, libera f1 e ti avvicina all’arrocco?",
-    "line":"Bxd3 Nd7 Qe2 Ngf6 Nf3",
-    "why":"L’alfiere entra in gioco mentre recuperi il pedone. Ti rimane un pedone in meno, ma la posizione è più facile da difendere. Confronta questa linea con cxd3 e g4 della partita.",
-    "other":{"cxd3":"È la ripresa che hai giocato. Recuperi il pedone, ma l’alfiere f1 e il cavallo g1 sono ancora fermi."}
+    "title": "Quale pezzo riprende?",
+    "start": "Nc3 d6 e4 e6 d3 d5 f3 dxe4 f4 exd3",
+    "question": "Quale ripresa sviluppa un pezzo, libera f1 e ti avvicina all’arrocco?",
+    "line": "Bxd3 Nd7 Qe2 Ngf6 Nf3",
+    "why": "L’alfiere entra in gioco mentre recuperi il pedone. Ti rimane un pedone in meno, ma la posizione è più facile da difendere. Confronta questa linea con cxd3 e g4 della partita.",
+    "other": {
+      "cxd3": "È la ripresa che hai giocato. Recuperi il pedone, ma l’alfiere f1 e il cavallo g1 sono ancora fermi."
+    }
   },
   {
-    "title":"La risposta diretta …d5",
-    "start":"Nc3 d5",
-    "question":"La donna nera protegge d5. Invece di prenderlo col cavallo, come sfidi quel pedone sfruttando la difesa offerta da Cc3?",
-    "line":"e4 dxe4 Nxe4 Nf6 Nxf6+ exf6 d4",
-    "why":"e4 è una scelta di repertorio. Se il Nero prende, il cavallo riprende al centro. Con …Cf6 puoi cambiare e preparare d4. Il Nero può anche spingere …d4, come nel prossimo esercizio.",
-    "other":{"Nxd5":"Dopo …Dxd5 hai ceduto un cavallo per un pedone. Guarda la colonna d prima di prendere.","d4":"È una scelta solida. In questa linea alleniamo invece la spinta del pedone e, che mette pressione diretta su d5."}
+    "title": "La risposta diretta …d5",
+    "start": "Nc3 d5",
+    "question": "La donna nera protegge d5. Invece di prenderlo col cavallo, come sfidi quel pedone sfruttando la difesa offerta da Cc3?",
+    "line": "e4 dxe4 Nxe4 Nf6 Nxf6+ exf6 d4",
+    "why": "e4 è una scelta di repertorio. Se il Nero prende, il cavallo riprende al centro. Con …Cf6 puoi cambiare e preparare d4. Il Nero può anche spingere …d4, come nel prossimo esercizio.",
+    "other": {
+      "Nxd5": "Dopo …Dxd5 hai ceduto un cavallo per un pedone. Guarda la colonna d prima di prendere.",
+      "d4": "È una scelta solida. In questa linea alleniamo invece la spinta del pedone e, che mette pressione diretta su d5."
+    }
   },
   {
-    "title":"Quando ti cacciano il cavallo",
-    "start":"Nc3 d5 e4 d4",
-    "question":"Il pedone nero attacca c3. Sposta il cavallo verso g3 passando dalla seconda traversa, senza tornare a casa.",
-    "line":"Nce2 e5 Ng3",
-    "why":"Cce2 significa che a muoversi è il cavallo della colonna c. Con Cg3 torni a difendere e4 e lasci libera e2. Il Nero ha spazio, quindi sviluppa anche il lato di re.",
-    "other":{"Nge2":"Hai mosso il cavallo g1. Quello in c3 resta sotto attacco.","Nb1":"Salvi il cavallo ma torni alla casa di partenza. Prova il percorso verso g3."}
+    "title": "Quando ti cacciano il cavallo",
+    "start": "Nc3 d5 e4 d4",
+    "question": "Il pedone nero attacca c3. Sposta il cavallo verso g3 passando dalla seconda traversa, senza tornare a casa.",
+    "line": "Nce2 e5 Ng3",
+    "why": "Cce2 significa che a muoversi è il cavallo della colonna c. Con Cg3 torni a difendere e4 e lasci libera e2. Il Nero ha spazio, quindi sviluppa anche il lato di re.",
+    "other": {
+      "Nge2": "Hai mosso il cavallo g1. Quello in c3 resta sotto attacco.",
+      "Nb1": "Salvi il cavallo ma torni alla casa di partenza. Prova il percorso verso g3."
+    }
   },
   {
-    "title":"Il Nero gioca …Cf6",
-    "start":"Nc3 Nf6",
-    "question":"Il cavallo nero attacca e4. Quale spinta puoi fare perché il tuo cavallo c3 difende proprio quella casa?",
-    "line":"e4 e5 Nf3 Nc6 d4",
-    "why":"Se il Nero prende subito con …Cxe4, puoi rispondere Cxe4. Se invece gioca …e5, puoi raggiungere i Quattro Cavalli. Qui d4 è un piano possibile, come nel tuo repertorio contro …e5."
+    "title": "Il Nero gioca …Cf6",
+    "start": "Nc3 Nf6",
+    "question": "Il cavallo nero attacca e4. Quale spinta puoi fare perché il tuo cavallo c3 difende proprio quella casa?",
+    "line": "e4 e5 Nf3 Nc6 d4",
+    "why": "Se il Nero prende subito con …Cxe4, puoi rispondere Cxe4. Se invece gioca …e5, puoi raggiungere i Quattro Cavalli. Qui d4 è un piano possibile, come nel tuo repertorio contro …e5."
   },
   {
-    "title":"Il Nero gioca …c5",
-    "start":"Nc3 c5",
-    "question":"Il pedone c5 controlla d4. Come occupi l’altra casa centrale con un pedone, lasciando aperta la scelta fra una Siciliana aperta e una chiusa?",
-    "line":"e4 Nc6 Nf3 d6 d4 cxd4 Nxd4",
-    "why":"e4 porta nella Siciliana. Nella linea proposta sviluppi Cf3 prima di giocare d4, così puoi riprendere col cavallo. In alternativa puoi mantenere il centro chiuso con g3 e Ag2."
+    "title": "Il Nero gioca …c5",
+    "start": "Nc3 c5",
+    "question": "Il pedone c5 controlla d4. Come occupi l’altra casa centrale con un pedone, lasciando aperta la scelta fra una Siciliana aperta e una chiusa?",
+    "line": "e4 Nc6 Nf3 d6 d4 cxd4 Nxd4",
+    "why": "e4 porta nella Siciliana. Nella linea proposta sviluppi Cf3 prima di giocare d4, così puoi riprendere col cavallo. In alternativa puoi mantenere il centro chiuso con g3 e Ag2."
   },
   {
-    "title":"Quando aprire il centro paga",
-    "start":"Nc3 e5 Nf3 d6 e4 Nf6 Bc4 h6 d4 g5 dxe5 dxe5 Qxd8+ Kxd8",
-    "question":"Contro innests ci sono due pedoni disponibili. Quale cattura crea la minaccia di una forchetta a re e torre?",
-    "line":"Nxe5 Rh7 h4",
-    "why":"Il cavallo minaccia Cxf7+ contro re d8 e torre h8. L’alfiere c4 protegge f7. Il Nero può sottrarre la torre alla forchetta, ma allora hai tempo per attaccare g5.",
-    "other":{"Bxf7":"Guadagni il pedone come in partita. L’alfiere in f7 però non dà scacco e la torre può inseguirlo con …Th7."}
+    "title": "Quando aprire il centro paga",
+    "start": "Nc3 e5 Nf3 d6 e4 Nf6 Bc4 h6 d4 g5 dxe5 dxe5 Qxd8+ Kxd8",
+    "question": "Contro innests ci sono due pedoni disponibili. Quale cattura crea la minaccia di una forchetta a re e torre?",
+    "line": "Nxe5 Rh7 h4",
+    "why": "Il cavallo minaccia Cxf7+ contro re d8 e torre h8. L’alfiere c4 protegge f7. Il Nero può sottrarre la torre alla forchetta, ma allora hai tempo per attaccare g5.",
+    "other": {
+      "Bxf7": "Guadagni il pedone come in partita. L’alfiere in f7 però non dà scacco e la torre può inseguirlo con …Th7."
+    }
+  },
+  {
+    "title": "Parare lo scacco con una presa",
+    "start": "Nc3 Nc6 Nf3 e5 d4 f6 e4 Bb4 a3 Bxc3+",
+    "line": "bxc3 d5",
+    "question": "L’alfiere ha appena preso il cavallo. Come pari lo scacco recuperando il pezzo?",
+    "why": "Il pedone b2 elimina l’alfiere. Anche se restano due pedoni sulla colonna c, hai pareggiato il conto dei pezzi.",
+    "other": {
+      "Bd2": "Dopo …Axd2+ Dxd2 hai perso due pezzi per uno. Puoi prendere subito in c3."
+    }
+  },
+  {
+    "title": "Salvare due pezzi con una mossa",
+    "start": "Nc3 a5 Nf3 Nf6 e4 Nc6 d4 e5 Bb5 exd4 Nxd4 Nxd4",
+    "line": "Qxd4 c6",
+    "question": "Il cavallo in d4 ha preso il tuo cavallo e ora attacca l’alfiere b5. Come risolvi entrambi i problemi?",
+    "why": "La donna elimina l’attaccante. Se ora il Nero spinge …c6 puoi ritirare l’alfiere senza aver perso materiale.",
+    "other": {
+      "Ba4": "L’alfiere è salvo ma il cavallo può fuggire in e6. Chi può catturarlo subito?"
+    }
+  },
+  {
+    "title": "Spostarsi con guadagno di tempo",
+    "start": "Nc3 e5 Nf3 Bd6 d4 exd4 Nxd4 Bc5",
+    "line": "Nb3 Bb6",
+    "question": "Salva il cavallo d4 attaccando l’alfiere c5.",
+    "why": "Da b3 il cavallo attacca c5. Il Nero può ritirarsi in b6 e tu hai il tempo di occupare il centro.",
+    "other": {
+      "Nc6": "Attacchi la donna, ma il cavallo b8 prende in c6. Guarda prima le catture del Nero."
+    }
+  },
+  {
+    "title": "Fermare il matto su f2",
+    "start": "Nc3 e5 Nf3 Bd6 d4 exd4 Nxd4 Bc5 Nc6 Nxc6 e4 Qf6",
+    "line": "Qe2 Nge7",
+    "question": "Il Nero minaccia matto in una. Come aggiungi la donna alla difesa di f2?",
+    "why": "De2 permette di riprendere la donna se il Nero cattura in f2. Rimani sotto di un pezzo ma eviti il matto immediato.",
+    "other": {
+      "Bc4": "Dopo …Dxf2# l’alfiere c5 protegge la donna. Devi occuparti di f2 già adesso."
+    }
   }
 ]

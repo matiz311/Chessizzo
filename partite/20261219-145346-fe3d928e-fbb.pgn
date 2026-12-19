@@ -1,0 +1,68 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.19"]
+[Round "-"]
+[White "Roztai1"]
+[Black "matteocannizzo"]
+[Result "0-1"]
+[ECO "A00"]
+[ECOUrl "https://www.chess.com/openings/Undefined"]
+[UTCDate "2026.12.19"]
+[UTCTime "14:53:46"]
+[WhiteElo "298"]
+[BlackElo "331"]
+[TimeControl "600"]
+[Termination "matteocannizzo won - game abandoned"]
+[EndDate "2026.12.19"]
+[EndTime "15:03:03"]
+[Link "https://www.chess.com/game/live/fe3d928e-fbbb-11f1-bd0a-8e8e3501000f"]
+[Annotator "Stockfish 19 WASM / 35000 nodi per posizione"]
+[Review "Commento didattico"]
+[Focus "8"]
+[Theme "Un alfiere a portata di pedone"]
+
+{ [%eval 0.26,13] } { Hai vinto per abbandono della partita da parte dell’avversario. Rivedi le due opportunità del pedone d alle mosse 4 e 17. }
+1. f3 { [%clk 0:09:58.6] } { [%eval -0.72,12] } ( 1. e4 { Linea di Stockfish 19. } 1... c5 ) 1...
+Nf6 { [%clk 0:09:59.3] } { [%eval -0.53,13] } ( 1... e5 { Linea di Stockfish 19. } 2. Nc3 ) 2. e4
+{ [%clk 0:09:58.1] } { [%eval -0.81,11] } ( 2. f4 { Linea di Stockfish 19. } 2... c5 ) 2... Nc6
+{ [%clk 0:09:57.2] } { [%eval 0.60,14] } ( 2... e5 { Linea di Stockfish 19. } 3. Nc3 ) 3. Bc4
+{ [%clk 0:09:57.3] } { [%eval -0.99,13] } ( 3. d4 { Linea di Stockfish 19. } 3... e5 ) 3... d5
+{ [%clk 0:09:55.4] } { [%eval -0.94,13] } { Il pedone d5 attacca insieme l’alfiere c4 e il pedone e4. Se l’alfiere rimane in c4, controlla subito la presa. }
+4. Nc3 { [%clk 0:09:56.7] } { [%eval -7.91,15] } ( 4. exd5 { Linea di Stockfish 19. } 4... Nxd5 )
+4... e5
+{ [%clk 0:09:53.2] } { [%eval 0.37,16] } { Hai giocato …e5 in 2,2 secondi. Il Bianco ha sviluppato il cavallo senza salvare l’alfiere. …dxc4 guadagna il pezzo. }
+( 4... dxc4 { Linea di Stockfish 19. } 5. b3 ( 5. Nge2 e5
+{ Prima incassi l’alfiere. La spinta centrale è disponibile anche alla mossa successiva. } ) 5...
+cxb3 6. axb3 e5 ) 5. exd5 { [%clk 0:09:54.3] } { [%eval -0.15,13] } ( 5. Nxd5
+{ Linea di Stockfish 19. } 5... Nxd5 6. Bxd5 Bc5 7. c3 ) 5... Nd4
+{ [%clk 0:09:34.5] } { [%eval 0.28,12] } ( 5... Nb4 { Linea di Stockfish 19. } 6. Nge2 ) 6. d3
+{ [%clk 0:09:11.7] } { [%eval 0.22,10] } ( 6. Nge2 { Linea di Stockfish 19. } 6... Bc5 ) 6... Bf5
+{ [%clk 0:09:13.1] } { [%eval 1.06,13] } ( 6... a6 { Linea di Stockfish 19. } 7. a4 ) 7. Nb5
+{ [%clk 0:09:06.6] } { [%eval -1.36,14] } ( 7. Nge2 { Linea di Stockfish 19. } 7... a6 8. a4 Bc5 9.
+Ne4 ) 7... Bb4+ { [%clk 0:08:35] } { [%eval 3.17,14] } ( 7... Nxb5 { Linea di Stockfish 19. } 8.
+Bxb5+ ) 8. Bd2 { [%clk 0:08:10.9] } { [%eval 0.04,15] } ( 8. c3 { Linea di Stockfish 19. } 8... Ba5
+9. b4 Bb6 10. cxd4 ) 8... Nxc2+ { [%clk 0:07:43.8] } { [%eval 6.52,15] } ( 8... Bxd2+
+{ Linea di Stockfish 19. } 9. Qxd2 ) 9. Qxc2 { [%clk 0:07:35.6] } { [%eval 5.92,14] } 9... Bxd2+
+{ [%clk 0:07:41.8] } { [%eval 6.36,16] } ( 9... Be7 { Linea di Stockfish 19. } 10. Ne2 a6 11. Nbc3
+O-O ) 10. Qxd2 { [%clk 0:07:31.1] } { [%eval 6.31,16] } 10... c6
+{ [%clk 0:07:34.5] } { [%eval 6.83,15] } ( 10... O-O { Linea di Stockfish 19. } 11. Nc3 b5 12. Nxb5
+Nxd5 ) 11. Nd6+ { [%clk 0:05:56.5] } { [%eval -0.24,15] } ( 11. dxc6 { Linea di Stockfish 19. }
+11... O-O 12. Nc3 bxc6 13. Nge2 ) 11... Qxd6
+{ [%clk 0:07:24.6] } { [%eval -0.32,14] } { Hai risposto allo scacco eliminando direttamente il cavallo con la donna. È lo stesso controllo da fare quando il pezzo attaccante è un alfiere. }
+12. O-O-O { [%clk 0:05:48.2] } { [%eval -3.06,14] } ( 12. dxc6 { Linea di Stockfish 19. } 12...
+Qxc6 ) 12... cxd5 { [%clk 0:07:19.4] } { [%eval -2.50,16] } ( 12... O-O { Linea di Stockfish 19. }
+13. g4 ) 13. Bb5+ { [%clk 0:05:45.8] } { [%eval -2.54,14] } 13... Kd8
+{ [%clk 0:07:15.9] } { [%eval -1.72,14] } ( 13... Nd7 { Linea di Stockfish 19. } 14. Qg5 g6 15. Kb1
+O-O ) 14. Qa5+ { [%clk 0:05:39.4] } { [%eval -3.16,15] } ( 14. Kb1 { Linea di Stockfish 19. } 14...
+d4 15. Ne2 Nd5 16. Rc1 ) 14... Ke7 { [%clk 0:07:13.3] } { [%eval -3.32,13] } ( 14... b6
+{ Linea di Stockfish 19. } 15. Qa6 Ne8 16. Bxe8 Rxe8 ) 15. Ne2
+{ [%clk 0:05:22.7] } { [%eval -5.39,15] } ( 15. Kb1 { Linea di Stockfish 19. } 15... Qc5 ) 15...
+Rac8+ { [%clk 0:07:12.1] } { [%eval -1.75,13] } ( 15... Qc5+ { Linea di Stockfish 19. } 16. Kb1 a6
+17. g4 axb5 ) 16. Nc3 { [%clk 0:05:16.3] } { [%eval -6.02,16] } ( 16. Kb1
+{ Linea di Stockfish 19. } 16... Rc5 ) 16... d4 { [%clk 0:07:02.9] } { [%eval -6.11,14] } 17. Bc4
+{ [%clk 0:04:50.2] } { [%eval -6.99,15] } ( 17. f4 { Linea di Stockfish 19. } 17... Qc5 18. Rde1
+Ng4 19. h3 ) 17... e4
+{ [%clk 0:06:13.8] } { [%eval 0.08,14] } { Il Bianco ha lasciato la partita qui. Il tuo pedone d4 poteva invece prendere il cavallo c3. La vittoria registrata nasconde una seconda occasione di guadagnare un pezzo. }
+( 17... dxc3 { Linea di Stockfish 19. } 18. bxc3 Rhe8
+{ Hai scambiato un pedone per un cavallo e puoi portare la seconda torre al centro. } 19. g4 Be6 )
+0-1

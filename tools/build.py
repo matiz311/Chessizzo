@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 import chess, chess.pgn, chess.svg
+from coach import review, explain
 from sync import PLAYER, ROOT, GAMES
 
 ROME=ZoneInfo("Europe/Rome")
@@ -21,7 +22,8 @@ def opening(h):
             "Queens Pawn Opening Mikenas Defense":"Pedone di donna · difesa Mikenas",
             "Van Geet Opening":"Apertura Van Geet","Van t Kruijs Opening":"Apertura Van ’t Kruijs",
             "Queens Pawn Opening":"Pedone di donna","French Defense Normal Variation":"Francese · variante normale",
-            "Alekhines Defense Scandinavian Variation":"Alekhine · variante scandinava"}.get(name,name)
+            "Alekhines Defense Scandinavian Variation":"Alekhine · variante scandinava" ,"Van Geet Opening Reversed Nimzowitsch Variation":"Van Geet · Nimzowitsch inversa",
+            "Undefined":"Apertura irregolare","Indian Game":"Partita indiana"}.get(name,name)
 
 def read(path):
     raw=path.read_text()
@@ -44,8 +46,11 @@ def read(path):
         if n.move:
             assert n.move in board.legal_moves, path
             san=board.san(n.move)
+            detail=explain(board,n.move) if not live else ""
             board.push(n.move)
         note=" ".join(re.sub(r"\[%[^]]*\]","",c).strip() for c in n.comments).strip()
+        if not live and (not note or note=="Linea di Stockfish 19."):
+            note=(note+" "+detail).strip()
         ev=None
         if live:
             main.append(idx)
@@ -70,7 +75,7 @@ def read(path):
     assert not outcome or outcome.result()==h['Result'],path
     assert len(main)>1
     result={'1-0':1,'0-1':-1,'1/2-1/2':0}[h['Result']]*(1 if white else -1)
-    return dict(mates=mates,focus=int(h.get('Focus','0')),theme=h.get('Theme',''),id=path.stem,stamp=dt.isoformat(),local=dt.astimezone(ROME).strftime("%d/%m/%Y %H:%M:%S"),
+    return dict(coach=review(game,path,nodes,main), mates=mates,focus=int(h.get('Focus','0')),theme=h.get('Theme',''),id=path.stem,stamp=dt.isoformat(),local=dt.astimezone(ROME).strftime("%d/%m/%Y %H:%M:%S"),
                 names=[h['White'],h['Black']],ratings=[h.get('WhiteElo','–'),h.get('BlackElo','–')],
                 white=white,score=result,tc=h['TimeControl'],eco=h.get('ECO','—'),opening=opening(h),
                 url=h['Link'],end=h.get('Termination',''),review=bool(h.get('Review')),nodes=nodes,main=main,pgn=raw)
@@ -100,9 +105,9 @@ def build():
             assert m==b.san(move),m
             b.push(move)
     template=(WEB/'page.html').read_text()
-    for k,v in {'LESSONS':json.dumps(lessons,ensure_ascii=False).replace('<',r'\u003c'),'PIECES':pieces,'DATA':payload,'STYLE':(WEB/'style.css').read_text(),
+    for k,v in {'LESSONS':json.dumps(lessons,ensure_ascii=False).replace('<',r'\u003c'),'PIECES':pieces,'DATA':payload,'STYLE':(WEB/'style.css').read_text()+(WEB/'review.css').read_text(),
                 'ENGINE':"/*"+(WEB/'chess.LICENSE').read_text()+"*/\n"+(WEB/'chess.min.js').read_text(),
-                'SCRIPT':(WEB/'app.js').read_text()}.items():
+                'SCRIPT':(WEB/'app.js').read_text().replace('/* REVIEW */',(WEB/'review.js').read_text())}.items():
         assert '@@'+k+'@@' in template
         template=template.replace('@@'+k+'@@',v)
     (ROOT/'index.html').write_text(template)

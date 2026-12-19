@@ -13,6 +13,7 @@ const dot=w=>'<i class="dot '+(w?'':'black')+'"></i> ';
 const pad=n=>String(n).padStart(2,'0');
 let practice=false;
 let all,g,nodes,id,tab=0,flip=false,engine,selection='',custom=[],timer,focus,base,original,graph;
+/* REVIEW */
 function gameList(){
  const q=$('search').value.toLowerCase(),side=$('side').value,res=$('outcome').value;
  let date='',html='',count=0;
@@ -38,7 +39,7 @@ function compute(x){
  x.hits=hits;x.mine=mine;x.key=x.focus||x.key||x.main.findIndex(i=>x.nodes[i][6].length>1)+1||1;
  x.variations=x.nodes.reduce((v,n)=>v+Math.max(0,n[6].length-1),0)
 }
-function pick(x,idx=0){
+function pick(x,idx=1){
  stop();g=x;nodes=x.nodes;flip=!x.white;tab=0;focus=g.key;
  $('archive').classList.remove('visible');view(false);gameList();
  $('open').innerHTML='<span>☰ &nbsp; Archivio · '+all.length+'</span><b>'+esc(enemy(g))+' &nbsp;⌄</b>';
@@ -47,7 +48,7 @@ function pick(x,idx=0){
  $('meta').textContent=[g.eco,'1. '+san(nodes[1][0]),tc(g.tc),Math.floor(g.main.length/2)+' mosse'].join('  ·  ');
  $('source').href=g.url;$('branchTab').textContent='Varianti '+g.variations;
  const points=g.main.map((k,p)=>[p/(g.main.length-1)*1000,50-45*Math.tanh(val(nodes[k][4])/350)].join(',')).join(' ');
- graph='<svg viewBox="0 0 1000 100" preserveAspectRatio="none"><polygon points="0,50 '+points+' 1000,50" fill="#92bbab"/><path d="M0 50H1000" stroke="#90a99f" stroke-width="2"/><polyline points="'+points+'" fill="none" stroke="#287660" stroke-width="3"/>';
+ graph='<svg viewBox="0 0 1000 100" preserveAspectRatio="none"><polygon points="0,50 '+points+' 1000,50" fill="#80976a"/><path d="M0 50H1000" stroke="#90a99f" stroke-width="2"/><polyline points="'+points+'" fill="none" stroke="#b5df86" stroke-width="3"/>';
  go(nodes[idx]?idx:0);window.scrollTo(0,0)
 }
 function historyOf(target){
@@ -56,7 +57,7 @@ function historyOf(target){
 function go(k,keep=false){
  if(!keep)stop();
  if(k==null)return;
- practice=false;id=k;custom=[];selection='';engine=new Chess();
+ comparison=null;practice=false;id=k;custom=[];selection='';engine=new Chess();
  base=0;original=0;
  for(const i of historyOf(id)){
   engine.move(nodes[i][0]);
@@ -87,7 +88,7 @@ function paintBoard(lastMove,engine,selection,flip,target){
  });target.innerHTML=html;
 }
 function clock(w){
- if(custom.length||id!==base||g.tc.startsWith('1/'))return '—';
+ if(comparison||custom.length||id!==base||g.tc.startsWith('1/'))return '—';
  let p=nodes[id][2];if(p%2!==+w)p--;
  const s=p>0?nodes[g.main[p]][5]:Number(g.tc.split('+')[0]);
  if(s==null||!isFinite(s))return '—';
@@ -111,7 +112,7 @@ function render(){
  $('position').textContent=(trial?'Prova libera':alt?'Variante':id===g.main.at(-1)?'Fine partita':'Partita')+' · '+(engine.isCheckmate()?'Scacco matto':engine.isStalemate()?'Stallo':engine.isDraw()?'Patta':(engine.turn()==='w'?'Muove il Bianco':'Muove il Nero'));
  $('value').textContent=trial||alt?'Fuori linea':fmt(n[4]);
  const x=nodes[base][2]*1000/(g.main.length-1);
- $('evaluation').innerHTML=graph+'<path d="M'+x+' 0v100" stroke="#c77626" stroke-width="6"/></svg>';
+ $('evaluation').innerHTML=graph+'<path d="M'+x+' 0v100" stroke="#ffc669" stroke-width="6"/></svg>';
  $('label').textContent=trial?'Prova · '+san(last.san):alt?'Variante · '+number(n):id?number(n):'Analisi della partita';
  $('focus').textContent=id===g.main[focus-1]&&!trial?'Mostra la giocata →':'Posizione chiave →';
  const text=trial?'Prova altre mosse o torna alla linea salvata. La prova non cambia la partita.':n[3]||
@@ -119,11 +120,15 @@ function render(){
    (!n[6].length?outcome(g)+' · '+termination(g):id===g.main[focus-1]?g.theme||'Confronta le continuazioni disponibili.':id?('Valutazione del Bianco da '+fmt(nodes[n[1]][4])+' a '+fmt(n[4])+'.'):'Tocca la posizione chiave per confrontare la partita con le varianti.'));
  $('comment').textContent=text;
  let options='';
- if(!trial){
+ if(!trial&&(alt||!id||id===g.main[focus-1])){
   if(n[6].length>1)options=n[6].map((k,j)=>choice(k,j?'↗︎':(alt?'Linea':'Giocata'))).join('');
-  if(id&&nodes[n[1]][6].length>1)options+=nodes[n[1]][6].filter(k=>k!==id).map(k=>choice(k,'Al posto di '+san(n[0])+' →')).join('');
+  if(alt&&nodes[n[1]][6].length>1)options+=nodes[n[1]][6].filter(k=>k!==id).map(k=>choice(k,'Al posto di '+san(n[0])+' →')).join('');
   if(!id)options='<button data-go="'+g.main[focus-1]+'">'+esc(g.theme||'Da rivedere')+' · '+Math.ceil(focus/2)+'</button>';
+  if(id&&!alt&&options)options='<small>Prossima mossa</small>'+options;
   if(alt&&n[6].length===1)options+=choice(n[6][0],'Prosegui →');
+ }
+ if(!trial&&!alt&&id&&n[2]===focus){
+  options=nodes[n[1]][6].filter(k=>k!==id).map(k=>choice(k,'Prova')).join('');
  }
  let match=-1;
  if(!trial&&!alt&&g.white){
@@ -133,6 +138,7 @@ function render(){
  }
  $('branches').innerHTML=options;
  if($('linkedLesson'))$('linkedLesson').onclick=()=>showVG(match);
+ coach(n,trial||alt,last);
  lines();
 }
 function termination(x){
@@ -150,7 +156,7 @@ function lines(){
    html+='<div class="pair"><small>'+Math.ceil(p/2)+'</small>';
    for(const i of g.main.slice(p,p+2)){
     const n=nodes[i],v=nodes[n[1]][6].length-1;
-    html+='<button data-go="'+i+'" class="'+(original===i?'active':'')+'">'+esc(san(n[0]))+(v?'<span>↗︎ '+v+'</span>':n[3]?'<span>●</span>':'')+'</button>';
+    html+='<button data-go="'+i+'" class="'+(original===i?'active':'')+'">'+esc(san(n[0]))+badge(g.coach[n[2]-1].grade)+'</button>';
    }html+='</div>';
   }
  }else{
@@ -165,11 +171,11 @@ function lines(){
  $('lines').innerHTML=html||'<p class="empty">Nessuna nota aggiuntiva. Puoi consultare le valutazioni e le varianti disponibili.</p>';
  const a=$('lines').querySelector('.active');if(a)$('lines').scrollTop+=a.getBoundingClientRect().top-$('lines').getBoundingClientRect().top-$('lines').clientHeight/2+20;
 }
-function stop(){clearInterval(timer);timer=null;$('auto').textContent='▶︎';$('auto').setAttribute('aria-label','Riproduci')}
-function previous(){stop();if(custom.length){engine.undo();custom.pop();selection='';render()}else go(nodes[id][1])}
-function next(keep=false){if(!custom.length)go(nodes[id][6][0],keep);if(!nodes[id][6].length)stop()}
+function stop(){clearInterval(timer);timer=null;$('auto').classList.remove('paused');$('auto').setAttribute('aria-label','Riproduci')}
+function previous(){stop();if(comparison)return stepLine(comparison.at-1);if(custom.length){engine.undo();custom.pop();selection='';render()}else go(nodes[id][1])}
+function next(keep=false){if(comparison)return stepLine(comparison.at+1,keep);if(!custom.length)go(nodes[id][6][0],keep);if(!nodes[id][6].length)stop()}
 function exercise(){
- practice=true; stop();selection='';draw(engine.history({verbose:true}).at(-1));
+ $('coach').replaceChildren();$('label').className='';practice=true; stop();selection='';draw(engine.history({verbose:true}).at(-1));
  $('label').textContent='Allenamento · matto in una';
  $('comment').textContent='Trova il matto sulla scacchiera. Tocca il pezzo e poi la casa di arrivo.';
  $('branches').innerHTML='<button id="solution">Mostra soluzione</button>';
@@ -193,6 +199,7 @@ function move(m){
  custom.push(engine.move(m.san));selection='';render();if(solved)$('label').textContent='Matto trovato · '+san(m.san)
 }
 $('board').onclick=e=>{
+ if(comparison)return;
  const sq=e.target.closest('[data-square]')?.dataset.square;if(!sq||engine.isGameOver())return;
  stop();
  const list=selection?engine.moves({square:selection,verbose:true}).filter(m=>m.to===sq):[];
@@ -201,10 +208,10 @@ $('board').onclick=e=>{
  }else if(list.length)move(list[0]);
  else{selection=sq!==selection&&engine.get(sq)?.color===engine.turn()?sq:'';draw(engine.history({verbose:true}).at(-1))}
 };
-$('auto').onclick=()=>{if(timer)return stop();$('auto').textContent='Ⅱ';$('auto').setAttribute('aria-label','Pausa');timer=setInterval(()=>next(true),1050)};
-$('prev').onclick=previous;$('next').onclick=()=>next();$('first').onclick=()=>go(0);
-$('last').onclick=()=>{let k=id;while(nodes[k][6].length)k=nodes[k][6][0];go(k)};
-$('flip').onclick=()=>{flip=!flip;render();if(practice)exercise()};$('back').onclick=()=>go(custom.length?id:original);
+$('auto').onclick=()=>{if(timer)return stop();$('auto').classList.add('paused');$('auto').setAttribute('aria-label','Pausa');timer=setInterval(()=>next(true),1050)};
+$('prev').onclick=previous;$('next').onclick=()=>next();$('first').onclick=()=>comparison?stepLine(0):go(0);
+$('last').onclick=()=>{if(comparison)return stepLine(comparison.pv.length);let k=id;while(nodes[k][6].length)k=nodes[k][6][0];go(k)};
+$('flip').onclick=()=>{flip=!flip;if(comparison)return stepLine(comparison.at);render();if(practice)exercise()};$('back').onclick=()=>go(custom.length?id:original);
 $('focus').onclick=()=>{tab=0;go(g.main[id===g.main[focus-1]?focus:focus-1])};
 $('evaluation').onclick=e=>{const r=$('evaluation').getBoundingClientRect();go(g.main[Math.round((g.main.length-1)*(e.clientX-r.left)/r.width)])};
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([g.pgn],{type:'application/x-chess-pgn'}));a.download=g.id+'.pgn';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
@@ -215,7 +222,7 @@ $('close').onclick=()=>$('archive').classList.remove('visible');
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-go],[data-game]');if(!b)return;
  if(b.dataset.game){
-  pick(all.find(x=>x.id===b.dataset.game),Number(b.dataset.pos||0));
+  pick(all.find(x=>x.id===b.dataset.game),Number(b.dataset.pos??1));
   if(b.hasAttribute('data-drill'))exercise();
  }else{
   go(Number(b.dataset.go));
@@ -223,6 +230,8 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
+ if($('criteria').open)return;
+ if(e.key==='Escape'&&comparison)return go(id);
  if(e.key==='Escape')$('archive').classList.remove('visible');
  if($('studio').hidden||$('promotion').open||/INPUT|SELECT/.test(e.target.tagName)||e.altKey||e.ctrlKey)return;
  if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')previous();
@@ -280,7 +289,7 @@ function fromHash(){
  }
  const [slug,i]=location.hash.slice(1).split('/');
  const x=all.find(g=>g.id===slug)||all[0];
- if(x!==g||Number(i)!==id||!$("vg").hidden)pick(x,Number(i)||0)
+ if(x!==g||Number(i)!==id||!$("vg").hidden)pick(x,i==null?1:Number(i)||0)
 }
 const lessons=JSON.parse($('vgData').textContent);
 let lesson,li=0,studyBoard,selectedSq='',step,initial,trail,revealed;
