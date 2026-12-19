@@ -12,6 +12,24 @@ function arrow(m){
  const len=Math.hypot(y2-y,x2-x)-11;
  $('stage').insertAdjacentHTML('beforeend','<svg class="arrow" viewBox="0 0 800 800" aria-hidden="true"><g transform="translate('+x+' '+y+') rotate('+angle+')"><path fill="#f3a422" fill-opacity=".85" d="M0 -10 H'+(len-41)+' V-26 L'+len+' 0 l-41 26 V10 H0Z"/></g></svg>');
 }
+const symbols={
+ archive:'M3 4h18v4H3z M5 8v12h14V8 M10 12h4',
+ review:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ vgTab:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+ stats:'M4 19V9m8 10V4m8 15v-7',
+ target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 1v4m0 14v4M1 12h4m14 0h4',
+ skip:'M5 6l6 6-6 6m8-12 6 6-6 6',
+ best:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
+ complex:'M12 21v-6a6 6 0 0 0-6-6H3m4-4L3 9l4 4m5 2a6 6 0 0 1 6-6h3m-4-4 4 4-4 4',
+ trick:'M13 2 3 14h8l-1 8 11-13h-9z',
+ proof:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6',
+ next:'M9 5l7 7-7 7',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5'
+};
+function icon(k){
+ return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[k]+'"/></svg>'
+}
+for(const k of ['review','vgTab','stats'])$(k).insertAdjacentHTML('afterbegin',icon(k));
 const grades={best:['★','Migliore'],good:['✓','Buona'],forced:['→','Forzata'],inexact:['?!','Imprecisione'],error:['?','Errore'],blunder:['??','Errore grave'],miss:['M','Matto in 1 mancato']};
 const roles=['Migliore','Più complessa','Più insidiosa','Prova matematica'];
 function badge(grade){
@@ -27,6 +45,7 @@ function gauge(ev){
 }
 function coach(n,outside,last){
  const wrap=$('coach');
+ $('delta').replaceChildren();
  $('stage').querySelector('.arrow')?.remove();
  $('board').inert=false;
  gauge(outside?null:n[4]);
@@ -38,6 +57,8 @@ function coach(n,outside,last){
  const top=best[1][0],reply=g.coach[n[2]]?.options[0][1][0];
  $('label').innerHTML=badge(r.grade)+esc(number(n))+' <span>'+grades[r.grade][1]+'</span>';
  $('label').className=r.grade;
+ $('delta').textContent=fmt(nodes[n[1]][4])+' → '+fmt(n[4]);
+ $('delta').title='Valutazione per il Bianco prima e dopo la mossa';
  const notes=n[3]&&n[3].length>28?n[3]:[n[3],r.played].filter(Boolean).join(' ');
  let advice='';
  if(n[2]===1&&n[0]==='Nc3')advice='Se il Nero spinge …d5, valuta e4 e calcola …d4 contro il cavallo.';
@@ -48,14 +69,14 @@ function coach(n,outside,last){
  $('comment').textContent=notes+(advice?' '+advice:'');
  const proof=r.proof[0];
  const cards=[
-  [0,fmt(best[0])],
-  [r.hard?.[0],r.hard?'Tattica':'Nessuna netta'],
-  [r.trap?.[0],r.trap?'Difesa precisa':'Nessuna netta'],
-  [proof?0:null,({mate:'Matto in 1',two:'Matto in 2',only:'Unica legale',draw:'Stallo'})[proof]||'Non dimostrata']
+  [0,fmt(best[0]),'best'],
+  [r.hard?.[0],r.hard?'Tattica':'','complex'],
+  [r.trap?.[0],r.trap?'Difesa precisa':'','trick'],
+  [proof?0:null,({mate:'Matto in 1',two:'Matto in 2',only:'Unica legale',draw:'Stallo'})[proof]||'','proof']
  ];
- wrap.innerHTML='<div class="compareTitle"><span>Confronta · '+player+'</span><button data-criteria>Come funziona?</button></div><div class="candidates">'+cards.map(([idx,tag],i)=>{
+ wrap.innerHTML='<div class="compareTitle"><span>Alternative · '+player+'</span><button data-criteria>'+icon('info')+' Criteri</button></div><div class="candidates">'+cards.map(([idx,tag,sym],i)=>{
   const move=r.options[idx]?.[1][0];
-  return '<button class="role r'+i+'" data-role="'+i+'" '+(move?'':'disabled')+'><small>'+roles[i]+'</small><div>'+(move?'<b>'+esc(san(move))+'</b>':'')+'<span>'+esc(tag)+'</span></div></button>'
+  return '<button class="role r'+i+'" data-role="'+i+'" '+(move?'':'disabled')+'>'+icon(sym)+'<span>'+roles[i]+'</span>'+(move?'<small>'+esc(tag)+'</small><b>'+esc(san(move))+'</b>'+icon('next'):'<small>'+(i===3?'Non dimostrata':'Nessuna netta')+'</small>')+'</button>'
  }).join('')+'</div>';
 }
 function chooseRole(role,index,answer){
@@ -109,11 +130,17 @@ function stepLine(pos,keep=false){
  $('first').disabled=$('prev').disabled=!at;
  $('last').disabled=$('auto').disabled=$('next').disabled=at===c.pv.length;
  $('position').textContent='Confronto · '+at+' / '+c.pv.length;
- $('value').textContent='Linea · '+fmt(c.score);
+ $('value').textContent=fmt(c.score);
+ $('delta').textContent='Passo '+at+' / '+c.pv.length;
  gauge(null);
  $('label').className='preview';
  $('label').textContent=roles[c.role]+' · '+number([c.pv[0],null,ply]);
  $('comment').textContent=c.reason;
+ if(at>1){
+  const turn=(ply+at-1)%2?'Bianco':'Nero';
+  const action=engine.isCheckmate()?'Scacco matto.':engine.isCheck()?'Scacco.':engine.isStalemate()?'Stallo.':last.captured?'Cattura in '+last.to+'.':'';
+  $('comment').textContent=turn+' · '+number([last.san,null,ply+at-1])+' '+action+' '+(at<c.pv.length?'La linea prosegue con '+san(c.pv[at])+'.':'Fine della variante.')+' '+c.reason;
+ }
  $('coach').innerHTML='<div class="pv">'+c.links+'</div><div class="pv steps"><button data-ply="0" class="'+(at?'':'here')+'">Prima</button>'+c.pv.map((m,i)=>'<button data-ply="'+(i+1)+'" class="'+(i+1===at?'here':'')+'">'+esc(number([m,null,ply+i]))+'</button>').join('')+'</div><button data-go="'+id+'" class="return">← Torna a '+esc(number(nodes[id]))+'</button>';
 }
 $('info').onclick=()=>$('criteria').showModal();
@@ -126,5 +153,9 @@ $('coach').onclick=e=>{
  if('index' in d)chooseRole(0,+d.index);
  if('answer' in d)chooseRole(comparison.role,comparison.ix,+d.answer);
  if('ply' in d)stepLine(+d.ply);
+ if(!e.detail&&comparison&&!('go' in d)){
+  const target='index' in d?'[data-index].here':'answer' in d?'[data-answer].here':'.steps .here';
+  $('coach').querySelector(target)?.focus({preventScroll:true});
+ }
  if(comparison&&$('board').getBoundingClientRect().top<0)$('play').scrollIntoView();
 };

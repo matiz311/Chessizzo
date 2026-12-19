@@ -14,11 +14,13 @@ Lezioni e riscontri sono in `web/van-geet.json`. Le linee vengono validate con p
 
 ## Studio di una partita
 
-1. Scegli un avversario nell’archivio. Sul telefono tocca **Archivio**. Cerca per nome, data, apertura o codice ECO.
+1. Scegli un avversario nell’archivio. Sul telefono tocca l’icona dell’archivio in alto a destra. Cerca per nome, data, apertura o codice ECO.
 2. Usa le frecce o scegli una mossa. Il grafico porta direttamente alla posizione indicata. I numeri positivi favoriscono il Bianco. M indica matto, con segno negativo se vince il Nero.
 3. **Posizione chiave** mostra la scacchiera prima della decisione di Matteo. Apri **Varianti** per esplorare le alternative, incluse quelle annidate. La freccia avanti continua la linea scelta. **Torna in partita** recupera la giocata originale.
 4. Tocca un pezzo e poi la destinazione per provare una mossa legale. Le prove libere restano sul dispositivo fino al ritorno alla linea salvata. Solo la linea della partita ha tempi e valutazioni registrati.
-5. Il PGN esportato usa i simboli internazionali. La scacchiera mostra la notazione italiana.
+5. **Prossimo errore** salta alla successiva mossa di Matteo classificata come errore, errore grave o matto mancato. Il comando **Primo errore** riporta al primo caso della partita.
+6. Da tastiera, usa Tab per entrare nella scacchiera, le frecce per spostarti e Invio per selezionare partenza e arrivo. Fuori dalla scacchiera le frecce destra e sinistra percorrono la linea. Esc chiude il confronto.
+7. Il PGN esportato usa i simboli internazionali. La scacchiera mostra la notazione italiana.
 
 ## Analisi mossa per mossa
 
@@ -64,6 +66,10 @@ node tools/check.cjs
 ```
 
 Per ricostruire la pagina dai PGN e dalla cache in `analisi/` basta eseguire il comando di build con la dipendenza Python installata. La build valida tutte le mosse delle varianti e della linea principale. Per verificare tutti i mesi da dicembre 2026 usare `python tools/sync.py --all`. Dopo una modifica alle mosse eseguire di nuovo il confronto e la build. La sincronizzazione non sovrascrive le annotazioni.
+
+## Interfaccia
+
+[DESIGN.md](DESIGN.md) raccoglie i criteri visivi. Le [risorse di progettazione](design/README.md) includono le indicazioni su accessibilità, verifiche e aggiornamento dei colori del sito. La pagina continua a funzionare offline senza caricare script, stili o caratteri da servizi esterni.
 
 ## Componenti
 

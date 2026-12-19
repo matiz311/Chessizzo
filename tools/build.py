@@ -105,7 +105,7 @@ def build():
             assert m==b.san(move),m
             b.push(move)
     template=(WEB/'page.html').read_text()
-    for k,v in {'LESSONS':json.dumps(lessons,ensure_ascii=False).replace('<',r'\u003c'),'PIECES':pieces,'DATA':payload,'STYLE':(WEB/'style.css').read_text()+(WEB/'review.css').read_text(),
+    for k,v in {'LESSONS':json.dumps(lessons,ensure_ascii=False).replace('<',r'\u003c'),'PIECES':pieces,'DATA':payload,'STYLE':(WEB/'tokens.css').read_text()+(WEB/'style.css').read_text()+(WEB/'review.css').read_text(),
                 'ENGINE':"/*"+(WEB/'chess.LICENSE').read_text()+"*/\n"+(WEB/'chess.min.js').read_text(),
                 'SCRIPT':(WEB/'app.js').read_text().replace('/* REVIEW */',(WEB/'review.js').read_text())}.items():
         assert '@@'+k+'@@' in template

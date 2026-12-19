@@ -41,14 +41,15 @@ function compute(x){
 }
 function pick(x,idx=1){
  stop();g=x;nodes=x.nodes;flip=!x.white;tab=0;focus=g.key;
- $('archive').classList.remove('visible');view(false);gameList();
- $('open').innerHTML='<span>☰ &nbsp; Archivio · '+all.length+'</span><b>'+esc(enemy(g))+' &nbsp;⌄</b>';
- $('date').textContent=g.local+' · Roma';$('result').innerHTML=tag(g);
+ $('archive').close();view(false);gameList();
+ $('open').innerHTML=icon('archive')+'<span>Archivio</span><b>'+all.length+'</b>';
+ $('evaluation').setAttribute('aria-valuemax',g.main.length-1);
+ $('date').textContent=g.local.slice(0,16)+' · Roma';$('result').innerHTML=tag(g);
  $('opening').textContent=g.opening;
- $('meta').textContent=[g.eco,'1. '+san(nodes[1][0]),tc(g.tc),Math.floor(g.main.length/2)+' mosse'].join('  ·  ');
+ $('meta').textContent=[g.eco,tc(g.tc),Math.floor(g.main.length/2)+' mosse'].join('  ·  ');
  $('source').href=g.url;$('branchTab').textContent='Varianti '+g.variations;
  const points=g.main.map((k,p)=>[p/(g.main.length-1)*1000,50-45*Math.tanh(val(nodes[k][4])/350)].join(',')).join(' ');
- graph='<svg viewBox="0 0 1000 100" preserveAspectRatio="none"><polygon points="0,50 '+points+' 1000,50" fill="#80976a"/><path d="M0 50H1000" stroke="#90a99f" stroke-width="2"/><polyline points="'+points+'" fill="none" stroke="#b5df86" stroke-width="3"/>';
+ graph='<svg viewBox="0 0 1000 100" preserveAspectRatio="none"><polygon points="0,50 '+points+' 1000,50" fill="#9bcf72" fill-opacity=".29"/><path d="M0 50H1000" stroke="#778390" stroke-width="2"/><polyline points="'+points+'" fill="none" stroke="#b7e783" stroke-width="1.5" vector-effect="non-scaling-stroke"/>';
  go(nodes[idx]?idx:0);window.scrollTo(0,0)
 }
 function historyOf(target){
@@ -71,7 +72,23 @@ function owner(i){
  const n=nodes[i];return n[2]%2===1?0:1
 }
 function draw(lastMove){paintBoard(lastMove,engine,selection,flip,$('board'))}
+// One tab stop per board. Arrow directions follow the displayed orientation.
+for(const board of [$('board'),$('vgBoard')]){
+ board.setAttribute('role','group');
+ board.setAttribute('aria-description','Frecce per spostarti, Invio per selezionare la partenza e poi la destinazione.');
+ board.addEventListener('keydown',e=>{
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();e.stopPropagation();
+  const cells=Array.from(board.children),i=cells.indexOf(e.target);
+  if(i<0)return;
+  const next={ArrowUp:i-8,ArrowDown:i+8,ArrowLeft:i%8?i-1:i,ArrowRight:i%8===7?i:i+1}[e.key];
+  if(!cells[next])return;
+  e.target.tabIndex=-1;cells[next].tabIndex=0;cells[next].focus()
+ });
+}
 function paintBoard(lastMove,engine,selection,flip,target){
+ const active=target.contains(document.activeElement)?document.activeElement.dataset.square:null;
+ const cursor=active||selection||lastMove?.to||(flip?'e7':'e2');
  const grid=engine.board().flat();if(flip)grid.reverse();
  const legal=selection?engine.moves({square:selection,verbose:true}):[];
  let html='';
@@ -82,10 +99,11 @@ function paintBoard(lastMove,engine,selection,flip,target){
   if(selection===sq)cls+=' pick';
   if(legal.some(m=>m.to===sq))cls+=' legal'+(p?' capture':'');
   if(p&&p.type==='k'&&engine.turn()===p.color&&engine.isCheck())cls+=' check';
-  html+='<button class="'+cls+'" data-square="'+sq+'" aria-label="'+sq+(p?' '+({k:'Re',q:'Donna',b:'Alfiere',n:'Cavallo',r:'Torre',p:'Pedone'})[p.type]+' '+(p.color==='w'?'bianco':'nero'):'')+'">'+
+  html+='<button tabindex="'+(sq===cursor?0:-1)+'" aria-pressed="'+(selection===sq)+'" class="'+cls+'" data-square="'+sq+'" aria-label="'+sq+(p?' '+({k:'Re',q:'Donna',b:'Alfiere',n:'Cavallo',r:'Torre',p:'Pedone'})[p.type]+' '+(p.color==='w'?'bianco':'nero'):'')+'">'+
    (p?'<svg viewBox="0 0 45 45"><use href="#piece'+(p.color==='w'?p.type.toUpperCase():p.type)+'"/></svg>':'')+
    (i%8===0?'<i>'+rank+'</i>':'')+(i>=56?'<span>'+file+'</span>':'')+'</button>';
  });target.innerHTML=html;
+ if(active)target.querySelector('[tabindex="0"]')?.focus({preventScroll:true});
 }
 function clock(w){
  if(comparison||custom.length||id!==base||g.tc.startsWith('1/'))return '—';
@@ -103,6 +121,7 @@ function preview(k){
 }
 function choice(k,title){return '<button data-go="'+k+'">'+title+' '+esc(number(nodes[k]))+'</button>'}
 function render(){
+ $('details').classList.remove('training');
  const n=nodes[id],trial=custom.length>0,alt=id!==base;
  const hist=engine.history({verbose:true}),last=hist.at(-1);
  draw(last);showPlayer('top',flip);showPlayer('bottom',!flip);
@@ -112,16 +131,23 @@ function render(){
  $('position').textContent=(trial?'Prova libera':alt?'Variante':id===g.main.at(-1)?'Fine partita':'Partita')+' · '+(engine.isCheckmate()?'Scacco matto':engine.isStalemate()?'Stallo':engine.isDraw()?'Patta':(engine.turn()==='w'?'Muove il Bianco':'Muove il Nero'));
  $('value').textContent=trial||alt?'Fuori linea':fmt(n[4]);
  const x=nodes[base][2]*1000/(g.main.length-1);
+ $('evaluation').setAttribute('aria-valuenow',nodes[base][2]);
+ $('evaluation').setAttribute('aria-valuetext',base?number(nodes[base]):'Inizio');
  $('evaluation').innerHTML=graph+'<path d="M'+x+' 0v100" stroke="#ffc669" stroke-width="6"/></svg>';
  $('label').textContent=trial?'Prova · '+san(last.san):alt?'Variante · '+number(n):id?number(n):'Analisi della partita';
- $('focus').textContent=id===g.main[focus-1]&&!trial?'Mostra la giocata →':'Posizione chiave →';
+ $('focus').innerHTML=icon('target')+(id===g.main[focus-1]&&!trial?'Mostra giocata':'Posizione chiave');
+ const errors=g.main.slice(1).filter((k,i)=>i%2===+!g.white&&['error','blunder','miss'].includes(g.coach[i].grade));
+ const nextError=errors.find(k=>nodes[k][2]>nodes[base][2]);
+ $('skip').hidden=!errors.length||errors.length===1&&errors[0]===id;
+ $('skip').innerHTML=(nextError?'Prossimo errore':'Primo errore')+icon('skip');
+ $('skip').onclick=()=>{tab=0;go(nextError??errors[0])};
  const text=trial?'Prova altre mosse o torna alla linea salvata. La prova non cambia la partita.':n[3]||
   (alt?(n[6].length?'Segui la variante con la freccia avanti.':'Fine variante. Torna in partita o continua sulla scacchiera.'):
    (!n[6].length?outcome(g)+' · '+termination(g):id===g.main[focus-1]?g.theme||'Confronta le continuazioni disponibili.':id?('Valutazione del Bianco da '+fmt(nodes[n[1]][4])+' a '+fmt(n[4])+'.'):'Tocca la posizione chiave per confrontare la partita con le varianti.'));
  $('comment').textContent=text;
  let options='';
  if(!trial&&(alt||!id||id===g.main[focus-1])){
-  if(n[6].length>1)options=n[6].map((k,j)=>choice(k,j?'↗︎':(alt?'Linea':'Giocata'))).join('');
+  if(n[6].length>1)options=n[6].map((k,j)=>choice(k,j?'→':(alt?'Linea':'Giocata'))).join('');
   if(alt&&nodes[n[1]][6].length>1)options+=nodes[n[1]][6].filter(k=>k!==id).map(k=>choice(k,'Al posto di '+san(n[0])+' →')).join('');
   if(!id)options='<button data-go="'+g.main[focus-1]+'">'+esc(g.theme||'Da rivedere')+' · '+Math.ceil(focus/2)+'</button>';
   if(id&&!alt&&options)options='<small>Prossima mossa</small>'+options;
@@ -145,12 +171,16 @@ function termination(x){
  if(/checkmate/.test(x.end))return 'scacco matto';
  if(/stalemate/.test(x.end))return 'stallo';
  if(/resignation/.test(x.end))return 'abbandono';
+ if(/abandoned/.test(x.end))return 'partita abbandonata';
  if(/time/.test(x.end))return 'tempo scaduto';
  return x.end
 }
 function lines(){
  let html='';
- ['lineTab','branchTab','noteTab'].forEach((v,i)=>$(v).classList.toggle('selected',tab===i));
+ ['lineTab','branchTab','noteTab'].forEach((v,i)=>{
+  $(v).classList.toggle('selected',tab===i);
+  $(v).setAttribute('aria-pressed',String(tab===i));
+ });
  if(tab===0){
   for(let p=1;p<g.main.length;p+=2){
    html+='<div class="pair"><small>'+Math.ceil(p/2)+'</small>';
@@ -171,10 +201,11 @@ function lines(){
  $('lines').innerHTML=html||'<p class="empty">Nessuna nota aggiuntiva. Puoi consultare le valutazioni e le varianti disponibili.</p>';
  const a=$('lines').querySelector('.active');if(a)$('lines').scrollTop+=a.getBoundingClientRect().top-$('lines').getBoundingClientRect().top-$('lines').clientHeight/2+20;
 }
-function stop(){clearInterval(timer);timer=null;$('auto').classList.remove('paused');$('auto').setAttribute('aria-label','Riproduci')}
+function stop(){clearInterval(timer);timer=null;$('auto').classList.remove('paused');$('auto').title='Riproduci';$('auto').setAttribute('aria-label','Riproduci')}
 function previous(){stop();if(comparison)return stepLine(comparison.at-1);if(custom.length){engine.undo();custom.pop();selection='';render()}else go(nodes[id][1])}
 function next(keep=false){if(comparison)return stepLine(comparison.at+1,keep);if(!custom.length)go(nodes[id][6][0],keep);if(!nodes[id][6].length)stop()}
 function exercise(){
+ $('details').classList.add('training');$('delta').replaceChildren();
  $('coach').replaceChildren();$('label').className='';practice=true; stop();selection='';draw(engine.history({verbose:true}).at(-1));
  $('label').textContent='Allenamento · matto in una';
  $('comment').textContent='Trova il matto sulla scacchiera. Tocca il pezzo e poi la casa di arrivo.';
@@ -208,39 +239,64 @@ $('board').onclick=e=>{
  }else if(list.length)move(list[0]);
  else{selection=sq!==selection&&engine.get(sq)?.color===engine.turn()?sq:'';draw(engine.history({verbose:true}).at(-1))}
 };
-$('auto').onclick=()=>{if(timer)return stop();$('auto').classList.add('paused');$('auto').setAttribute('aria-label','Pausa');timer=setInterval(()=>next(true),1050)};
+$('auto').onclick=()=>{if(timer)return stop();$('auto').classList.add('paused');$('auto').title='Pausa';$('auto').setAttribute('aria-label','Pausa');timer=setInterval(()=>next(true),1050)};
 $('prev').onclick=previous;$('next').onclick=()=>next();$('first').onclick=()=>comparison?stepLine(0):go(0);
 $('last').onclick=()=>{if(comparison)return stepLine(comparison.pv.length);let k=id;while(nodes[k][6].length)k=nodes[k][6][0];go(k)};
 $('flip').onclick=()=>{flip=!flip;if(comparison)return stepLine(comparison.at);render();if(practice)exercise()};$('back').onclick=()=>go(custom.length?id:original);
 $('focus').onclick=()=>{tab=0;go(g.main[id===g.main[focus-1]?focus:focus-1])};
-$('evaluation').onclick=e=>{const r=$('evaluation').getBoundingClientRect();go(g.main[Math.round((g.main.length-1)*(e.clientX-r.left)/r.width)])};
+$('evaluation').onclick=e=>{const r=$('evaluation').getBoundingClientRect();go(g.main[Math.round((g.main.length-1)*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)))])};
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([g.pgn],{type:'application/x-chess-pgn'}));a.download=g.id+'.pgn';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
 for(const k of ['search','side','outcome'])$(k).oninput=gameList;
-$('open').onclick=()=>$('archive').classList.add('visible');
-$('close').onclick=()=>$('archive').classList.remove('visible');
-['lineTab','branchTab','noteTab'].forEach((v,i)=>$(v).onclick=()=>{tab=i;if(!practice)lines()});
+$('open').onclick=()=>{
+ stop();$('archive').showModal();
+ $('archive').querySelector('.chosen')?.scrollIntoView({block:'nearest'});
+};
+$('archive').onclick=e=>{
+ if(e.target!==$('archive'))return;
+ const r=e.target.getBoundingClientRect();
+ if(e.clientX>r.right||e.clientX<r.left||e.clientY<r.top||e.clientY>r.bottom)$('archive').close()
+};
+$('close').onclick=()=>$('archive').close();
+['lineTab','branchTab','noteTab'].forEach((v,i)=>$(v).onclick=()=>{if(!practice){tab=i;lines()}});
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-go],[data-game]');if(!b)return;
  if(b.dataset.game){
   pick(all.find(x=>x.id===b.dataset.game),Number(b.dataset.pos??1));
   if(b.hasAttribute('data-drill'))exercise();
  }else{
+  const fromList=$('lines').contains(b)&&e.detail===0;
+  const fromComparison=b.classList.contains('return')&&e.detail===0?comparison?.role:null;
   go(Number(b.dataset.go));
-  if(innerWidth<=735&&$('board').getBoundingClientRect().top<0)$('play').scrollIntoView();
+  if(fromComparison!=null)$('coach').querySelector('.r'+fromComparison)?.focus({preventScroll:true});
+  if(fromList)$('lines').querySelector('.active')?.focus({preventScroll:true});
+  if(innerWidth<=790&&$('board').getBoundingClientRect().top<0)$('play').scrollIntoView();
  }
 });
 document.addEventListener('keydown',e=>{
- if($('criteria').open)return;
- if(e.key==='Escape'&&comparison)return go(id);
- if(e.key==='Escape')$('archive').classList.remove('visible');
+ if($('criteria').open||$('archive').open)return;
+ if(e.key==='Escape'&&comparison&&!$('studio').hidden){const role=comparison.role;go(id);$('coach').querySelector('.r'+role)?.focus();return}
+
  if($('studio').hidden||$('promotion').open||/INPUT|SELECT/.test(e.target.tagName)||e.altKey||e.ctrlKey)return;
+ if(e.target===$('evaluation')){
+  const p=nodes[base][2],last=g.main.length-1;
+  const to={ArrowRight:p+1,ArrowUp:p+1,ArrowLeft:p-1,ArrowDown:p-1,Home:0,End:last}[e.key];
+  if(to!==undefined){e.preventDefault();go(g.main[Math.max(0,Math.min(last,to))])}
+  return
+ }
  if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')previous();
 });
+function markNavigation(){
+ for(const button of document.querySelectorAll('nav button')){
+  if(button.classList.contains('selected'))button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ }
+}
 function view(stats){
  stop();$('vg').hidden=true;$('vgTab').classList.remove('selected');
  if(location.hash.startsWith('#van-geet')&&g)history.replaceState(null,'','#'+g.id+'/'+id);
  $('studio').hidden=stats;$('progress').hidden=!stats;
  $('stats').classList.toggle('selected',stats);$('review').classList.toggle('selected',!stats);
+ markNavigation();
  if(stats)report()
 }
 $('stats').onclick=()=>view(true);$('review').onclick=()=>view(false);
@@ -253,7 +309,8 @@ function report(){
  const xs=all.filter(x=>x.tc===$('rhythm').value&&(!$('period').value||x.local.slice(3,10)===$('period').value)&&(!$('colour').value||colour(x)===$('colour').value));
  if(!xs.length){$('reports').innerHTML='<div class="card">Nessuna partita per questa combinazione di filtri.</div>';return}
  const [w,d,l,points,rate]=metrics(xs),stats=[['Partite',xs.length],['Vinte · patte · perse',w+' · '+d+' · '+l],['Punti ottenuti',points],['Cali ogni 100 mosse',rate]];
- let html='<div class="metrics">'+stats.map(([a,b])=>'<div class="card"><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>';
+ const split='<div class="split" aria-hidden="true">'+[w,d,l].map(n=>'<i style="flex:'+n+'"></i>').join('')+'</div>';
+ let html='<div class="metrics">'+stats.map(([a,b],i)=>'<div class="card"><small>'+a+'</small><b>'+b+'</b>'+(i===1?split:'')+'</div>').join('')+'</div>';
  const chances=xs.flatMap(x=>x.mates.map(m=>[x,...m]));
  const missed=chances.filter(a=>!a[2]);
  if(chances.length){
@@ -263,7 +320,7 @@ function report(){
  }
  if(xs.length>=10){
   const before=metrics(xs.slice(5,10)),after=metrics(xs.slice(0,5));
-  html+='<div class="card"><h2>Le ultime 5 rispetto alle 5 precedenti</h2><table><tr><th>Periodo</th><th>Punti</th><th>Cali / 100 mosse</th></tr><tr><td>Ultime 5</td><td>'+after[3]+'</td><td>'+after[4]+'</td></tr><tr><td>5 precedenti</td><td>'+before[3]+'</td><td>'+before[4]+'</td></tr></table><small>Il confronto usa i filtri selezionati. Un campione così piccolo può oscillare molto.</small></div>';
+  html+='<div class="card"><h2>Ultime 5 partite a confronto</h2><table><tr><th>Periodo</th><th>Punti</th><th>Cali / 100 mosse</th></tr><tr><td>Ultime 5</td><td>'+after[3]+'</td><td>'+after[4]+'</td></tr><tr><td>5 precedenti</td><td>'+before[3]+'</td><td>'+before[4]+'</td></tr></table><small>Il confronto usa i filtri selezionati. Un campione così piccolo può oscillare molto.</small></div>';
  }
  const recent=xs.slice(0,20).reverse(),values=recent.map(x=>+rating(x)).filter(Number.isFinite),min=Math.min(...values),max=Math.max(...values);
  html+='<div class="card"><h2>Rating Chess.com · '+esc(tc(xs[0].tc))+'</h2><small>Valore riportato nei PGN, in ordine di inizio. Seleziona una barra per aprire la partita.</small><div class="trend">';
@@ -277,14 +334,14 @@ function report(){
  html+='<div class="card"><h2>Confronto per apertura e colore</h2><table><tr><th>Apertura</th><th>Partite</th><th>V / P / S</th><th>Punti</th><th>Cali / 100</th></tr>';
  for(const [k,v] of groups){const [w,d,l,p,r]=metrics(v);html+='<tr><td>'+esc(k)+'</td><td>'+v.length+'</td><td>'+w+' / '+d+' / '+l+'</td><td>'+p+'</td><td>'+r+'</td></tr>'}
  html+='</table></div><div class="card"><h2>Partita per partita</h2><small>Seleziona il momento da rivedere per tornare alla posizione prima della tua mossa.</small><table><tr><th>Inizio</th><th>Avversario</th><th>Esito</th><th>Cali / mosse tue</th><th>Da rivedere</th></tr>';
- for(const x of xs){html+='<tr><td>'+x.local+'</td><td>'+dot(x.white)+esc(enemy(x))+'</td><td>'+tag(x)+'</td><td>'+x.hits+' / '+x.mine+'</td><td><button data-game="'+x.id+'" data-pos="'+x.main[x.key-1]+'">'+esc(number(x.nodes[x.main[x.key]]))+' · '+esc(x.theme||'Confronta le mosse')+' ↗︎</button></td></tr>'}
+ for(const x of xs){html+='<tr><td>'+x.local+'</td><td>'+dot(x.white)+esc(enemy(x))+'</td><td>'+tag(x)+'</td><td>'+x.hits+' / '+x.mine+'</td><td><button data-game="'+x.id+'" data-pos="'+x.main[x.key-1]+'">'+esc(number(x.nodes[x.main[x.key]]))+' · '+esc(x.theme||'Confronta le mosse')+' →</button></td></tr>'}
  html+='</table></div><div class="card"><h2>Come leggere i dati</h2><p>Una vittoria vale un punto, una patta mezzo. Un calo indica che la valutazione di Stockfish per Matteo scende di almeno 1,5 pedoni dopo la sua mossa. Il calcolo limita i valori a ±10 e tratta il matto come ±10. Una vittoria più lenta può quindi passare inosservata. Un valore più basso indica meno cali.</p><p>Il rating è quello del singolo PGN. Confronta partite allo stesso ritmo e considera il livello degli avversari. Pochi incontri non bastano a stabilire una tendenza.</p></div>';
  $('reports').innerHTML=html
 }
 function fromHash(){
  if(location.hash.startsWith('#van-geet')){
    const hash=location.hash;
-   if(!g){history.replaceState(null,'','#'+all[0].id+'/0');pick(all[0]);history.replaceState(null,'',hash)}
+   if(!g){history.replaceState(null,'','#'+all[0].id+'/1');pick(all[0]);history.replaceState(null,'',hash)}
    showVG(Number(hash.split('/')[1]||1)-1);return
  }
  const [slug,i]=location.hash.slice(1).split('/');
@@ -300,7 +357,7 @@ function showVG(index){
  $('vg').hidden=false;$('studio').hidden=$('progress').hidden=true;
  $('vgTab').classList.add('selected');
  for(const k of ['review','stats'])$(k).classList.remove('selected');
- history.replaceState(null,'','#van-geet/'+(li+1));
+ markNavigation();history.replaceState(null,'','#van-geet/'+(li+1));
  initial=lesson.start.split(' ').length;trail=(lesson.start+' '+lesson.line).split(' ');
  const examples=all.filter(x=>x.white&&x.nodes[x.main[1]][0]==='Nc3');
  const exact=examples.filter(x=>x.main.slice(1,initial+1).map(i=>x.nodes[i][0]).join(' ')===lesson.start);
@@ -310,6 +367,9 @@ function showVG(index){
   const same=exact.includes(x);
   return '<button class="entry" data-game="'+x.id+'" data-pos="'+(same?x.main[initial]:x.main[2]||1)+'"><span class="row"><b>'+esc(enemy(x))+' · '+x.local.slice(0,5)+'</b>'+tag(x)+'</span><p>'+esc(x.nodes[x.main[2]]?'1…'+san(x.nodes[x.main[2]][0])+' · ':'')+esc(x.opening)+(same?' · Questa posizione':'')+'</p></button>';
  }).join('');
+ $('lessonTrack').innerHTML=lessons.map((l,i)=>'<button data-lesson="'+i+'" aria-label="'+esc((i+1)+'. '+l.title)+'" title="'+esc(l.title)+'"'+(i===li?' aria-current="step"':'')+'>'+(i+1)+'</button>').join('');
+ const track=$('lessonTrack'),active=track.querySelector('[aria-current]');
+ track.scrollLeft=active.offsetLeft-(track.clientWidth-active.offsetWidth)/2;
  $('vgFrom').textContent='LEZIONE '+(li+1)+' / '+lessons.length+'  ·  '+(exact.length?'DALLA TUA PARTITA':'REPERTORIO');
  $('vgTitle').textContent=lesson.title;$('vgQuestion').textContent=lesson.question;
  $('vgMore').textContent=li===lessons.length-1?'Ricomincia':'Lezione successiva →';
@@ -342,6 +402,11 @@ $('vgBoard').onclick=e=>{
   selectedSq=''
  }else selectedSq=selectedSq!==sq&&studyBoard.get(sq)?.color==='w'?sq:'';
  paintBoard(studyBoard.history({verbose:true}).at(-1),studyBoard,selectedSq,false,$('vgBoard'));
+};
+$('lessonTrack').onclick=e=>{
+ const b=e.target.closest('[data-lesson]');if(!b)return;
+ showVG(+b.dataset.lesson);
+ if(!e.detail)$('lessonTrack').querySelector('[aria-current]').focus({preventScroll:true});
 };
 $('vgTab').onclick=()=>showVG(li);
 $('vgSelect').onchange=()=>showVG(Number($('vgSelect').value));
