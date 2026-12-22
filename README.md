@@ -74,3 +74,5 @@ Per ricostruire la pagina dai PGN e dalla cache in `analisi/` basta eseguire il 
 ## Componenti
 
 Pezzi SVG di [Cburnett](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces) tramite [python-chess](https://python-chess.readthedocs.io/en/latest/svg.html), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), con identificatori adattati. Regole locali con [chess.js 1.4.0](https://github.com/jhlywa/chess.js) in bundle IIFE, [licenza BSD](web/chess.LICENSE). Stockfish viene eseguito in fase di importazione.
+
+Agenti AI: prima di iniziare leggete [AGENTS.md](AGENTS.md) e [docs/RISORSE_ESTERNE.md](docs/RISORSE_ESTERNE.md).
